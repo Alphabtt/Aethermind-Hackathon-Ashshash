@@ -68,6 +68,71 @@ The landing page and **Reset Demo** modal offer two starting scenarios:
 
 ---
 
+## Project Features & Problems Solved
+
+Full specification and visual breakdown are in [PROJECT_DOCUMENTATION.pdf](./PROJECT_DOCUMENTATION.pdf) and [FEATURES_AND_PROBLEMS.pdf](./FEATURES_AND_PROBLEMS.pdf).
+
+### 1. Borrower Payments & Receipts
+
+| Feature | How It Works | Problem It Solves |
+|---|---|---|
+| **One sign-in, four roles** | Borrowers, field officers, branch managers, and NGO administrators sign in through one page and open their role-scoped workspace. | Each person needs the right records and actions for their account or assigned branch. |
+| **Installment dashboard** | Shows scheduled amount, due date, confirmed payments, remaining balance, and next action. | Borrowers can lose track of what is due after making a partial payment. |
+| **Mobile wallet payments** | A full or partial wallet payment starts as pending; confirmation credits the installment and updates its receipt and balance. | A wallet payment can be missed or applied to the wrong balance when cash and digital records are separate. |
+| **Shared repayment ledger** | Cash and wallet payments update the same schedule; verified payments apply to the oldest unpaid installment first. | Different balances across the field sheet, passbook, and branch register lead to repeated collection. |
+| **Digital passbook & receipts** | Shows weekly schedules and dated receipts with a payment reference; borrowers can retrieve posted receipts after a loan closes. | Paper receipts can be lost, so borrowers need a way to prove what they paid. |
+| **Bangla interface & SMS** | Provides Bangla labels in all four workspaces and consent-based SMS for confirmations, reminders, and receipt references. | English-only screens and app-only notices make payments harder to verify. |
+| **Payment disputes & private callbacks** | Borrowers report a missing or wrong payment or request a private call; staff track the case and place disputed items into verification. | An incorrect balance can trigger repeat collection; borrowers need a private way to ask for help. |
+
+### 2. Field Collections & Follow-Up
+
+| Feature | How It Works | Problem It Solves |
+|---|---|---|
+| **Shomiti collection sheet** | Prefills the borrower group, installments, and payment status; the officer enters actual cash received and can keep separate drafts open. | Copying the same details onto a weekly paper sheet takes time and causes errors. |
+| **Member code or QR lookup** | Opens the borrower's account from their member code or QR code to check the installment before collecting cash. | Similar names can lead to collecting against the wrong member or loan. |
+| **Exact cash confirmation** | Borrower confirms the exact amount in-app or via a one-time Bangla SMS code, with branch assistance for people without a private phone. | Officer and borrower may otherwise have different records of how much cash changed hands. |
+| **Offline drafts & duplicate prevention** | Saves each cash draft with a stable reference; sync rechecks balance, returns the original receipt on retry, and routes conflicts to branch review. | A network outage or retry can lose a collection or credit it twice. |
+| **Repayment reminders & early alerts** | Uses verified balances, late installments, repeated partial payments, or help requests to prompt a private check-in. | A branch can miss signs of difficulty when repayment records are scattered across sheets. |
+| **Explainable visit priority** | Shows the reason for each priority (days overdue, balance due, missed promise); fully paid accounts leave the collection queue. | Officers can spend time visiting people who already paid while urgent cases wait. |
+| **Promise-to-pay tracking** | Records what the borrower agrees to pay and when; verified payments determine whether a promise is open, partly met, kept, or missed. | Verbal promises are easy to lose or confuse with a formal change to the schedule. |
+| **Preferred contact time** | Records when the borrower is available for a callback or visit (used during pilot outreach). | Visits and calls are wasted when borrowers are unavailable. |
+
+### 3. Branch Controls & Risk Review
+
+| Feature | How It Works | Problem It Solves |
+|---|---|---|
+| **Branch overview & officer cash shift** | Officer sees posted cash vs. cash awaiting verification; manager reconciles each handover against a physical count. | Staff need to distinguish money recorded in the ledger from physical cash delivered to the branch. |
+| **Discrepancy monitoring** | Flags shortages, excess cash, conflicting references, and disputed amounts; staff open the evidence and record the outcome. | Missing cash or incorrect entries can stay hidden until someone compares the records. |
+| **End-of-day branch closing** | Checks expected cash, counted cash, wallet totals, and open differences; saves a dated close and links any later adjustment to it. | End-of-day cash position is hard to reconstruct if records change later. |
+| **Transaction reversal & correction** | Posts an approved correction linked to the original payment and updates the affected balance and receipt status. | Deleting or overwriting a wrong entry removes the evidence needed to explain a correction. |
+| **Separate request & approval** | One authorized staff member requests a sensitive change; a different authorized person approves or rejects it. | A single staff member could otherwise change a financial record without review. |
+| **Financial audit log** | Records who acted, when, which record changed, and why across payments, handovers, closes, and corrections. | A branch needs a traceable record when a borrower or supervisor questions a change. |
+| **BRAC Dabi risk review** | Planned AI model estimates loan-cycle default risk for eligible repeat borrowers with verified history; staff see an advisory flag or an insufficient-history message. | Staff reviewing new loans need a way to flag repeat applications that warrant a closer look. |
+
+### 4. NGO Administrator Workspace
+
+| Feature | How It Works | Problem It Solves |
+|---|---|---|
+| **Cross-branch overview** | Filter by business date and branch to compare wallet payments, confirmed cash, cash awaiting verification, counted cash, shortages, and close status. | Head office otherwise has to combine branch spreadsheets to see which branch closed or needs attention. |
+| **Branch directory** | Search, add, or update a branch, check its manager and latest close, or archive it after open cases resolve while keeping earlier reports. | Branch codes and assignments become outdated or inconsistent as an NGO grows. |
+| **Staff & configurable permissions** | Invite or assign a manager, change assignments on an effective date, and manage access to collections, closing, reports, and approvals. | Staff changes can leave access active at the wrong branch or make past decisions hard to trace. |
+| **Configurable follow-up rules** | Set organization defaults for reminder timing, overdue thresholds, and escalation; preview affected accounts and delegate selected overrides to branches. | Branches handle similar overdue cases differently when rules are tracked informally. |
+| **Exception assignment & tracking** | Open a branch discrepancy, assign it to the responsible manager, request an update, and acknowledge the recorded resolution. | An unresolved shortage or dispute can get lost between the branch and head office. |
+| **Head-office reports** | Filter collection, closing, and PAR30 reports by date and branch using the same ledger and permissions as branch views. | Leadership needs consistent branch comparisons and totals that trace back to actual records. |
+| **Administrative audit history** | Search changes by branch, staff member, date, or action to see who changed a rule or assignment and what changed. | Without history, staff cannot identify when an access or policy change took effect. |
+
+### 5. Pilot Tools
+
+| Feature | How It Works | Problem It Solves |
+|---|---|---|
+| **Portfolio at Risk (PAR30)** | Shows the share of outstanding principal in loans >30 days overdue; head office combines principal balances across branches. | Counting late borrowers alone hides how much of the outstanding loan portfolio is exposed. |
+| **Excel & CSV report export** | Authorized staff export a report for selected dates and branches; the system logs who exported it and the scope. | Staff repeatedly rebuild collection and closing spreadsheets for review. |
+| **Borrower Excel import** | Previews borrower records, checks missing fields and duplicate member IDs, and saves only the validated batch after confirmation. | Manually retyping borrower lists delays onboarding and introduces mistakes. |
+| **Loan rescheduling request** | Borrower or officer submits a reason and proposed dates; independent approval creates a new schedule while retaining the earlier one. | An informal promise can be mistaken for an approved change to the loan terms. |
+| **Loan application & review** *(later origination workflow)* | Borrower submits amount and purpose; officer verifies details and manager reviews affordability and sets the schedule. | Application details and approval decisions can get separated when staff use paper forms. |
+
+---
+
 ## What Is Simulated vs. Finalist Build Plan
 
 - **Simulated in this Round 1 frontend mockup:** Sign-in, browser `localStorage` shared ledger, mobile wallet payments, basic-phone Bangla SMS confirmation codes, offline connectivity toggle, branch manager work-email invitations, fictional borrower workbook import, and the BRAC Dabi AI advisory preview states.

@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Avatar, Brand, Button, Icon, IconButton, LanguageSwitch } from './ui.jsx';
-import { allAccounts, authenticate, isModified, NGO_NAME } from './demo.js';
+import { allAccounts, authenticate, isModified } from './demo.js';
 import { fmtMoney, tr } from './i18n.js';
+import { StoryCards } from './story/StoryPage.jsx';
 
 const portals = [
   {
@@ -59,7 +60,7 @@ function portalFromHash() {
   return match ? match[1] : 'borrower';
 }
 
-export function Landing({ data, lang, setLang, theme, toggleTheme, onSignIn, onStartScenario, onReset }) {
+export function Landing({ data, lang, setLang, theme, toggleTheme, onSignIn, onReset }) {
   const submitBtn = useRef(null);
   const [portal, setPortal] = useState(portalFromHash);
   const [userId, setUserId] = useState('');
@@ -110,8 +111,10 @@ export function Landing({ data, lang, setLang, theme, toggleTheme, onSignIn, onS
   const visibleAccounts = allAccounts(data).filter((entry) => entry.role === activePortal.id && entry.status !== 'inactive');
   const modified = isModified(data);
 
+  const embedded = new URLSearchParams(location.search).has('embed');
+
   return (
-    <div className="landing">
+    <div className={`landing ${embedded ? 'landing--embed' : ''}`}>
       <header className="landing-top">
         <div className="landing-brand">
           <Brand />
@@ -120,67 +123,76 @@ export function Landing({ data, lang, setLang, theme, toggleTheme, onSignIn, onS
               <b>Ashshash</b>
               <span className="landing-brand__bn" lang="bn">আশ্বাস</span>
             </div>
-            <small>{tr(lang, 'ক্ষুদ্রঋণ পাসবই ও এনজিও পরিচালনা', `${NGO_NAME} · Bangladesh time`)}</small>
+            <small>{tr(lang, 'ক্ষুদ্রঋণ এনজিওর কিস্তির হিসাব', 'Repayments for microfinance NGOs')}</small>
           </div>
         </div>
         <div className="landing-top__tools">
           <LanguageSwitch lang={lang} onChange={setLang} />
-          {modified && <Button icon="refresh" onClick={onReset}>{tr(lang, 'রিসেট', 'Reset demo')}</Button>}
           <IconButton icon={theme === 'dark' ? 'sun' : 'moon'} label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} onClick={(event) => toggleTheme(event.currentTarget)} />
         </div>
       </header>
 
-      <main id="main" tabIndex="-1" className="landing-grid">
-        <section className="landing-intro" aria-label="Platform overview">
+      {!embedded && <section className="home-hero" aria-label="What Ashshash does">
+        <div className="home-hero__text">
           <h1 className="landing-hero">
-            {lang === 'en' ? 'Simple weekly microloan passbook' : 'সাপ্তাহিক কিস্তির সহজ হিসাব'}
-            {lang !== 'bn' && <span>{lang === 'en' ? 'One shared ledger for borrowers, field officers, branches, and NGO head office' : 'Simple weekly microloan passbook'}</span>}
+            {lang === 'en' ? 'Cash and wallet, one ledger' : 'নগদ আর ওয়ালেট, এক খাতায়'}
+            {lang === 'bi' && <span>Cash and wallet repayments in one ledger</span>}
           </h1>
           <p className="landing-lead">
-            {lang === 'en'
-              ? 'View weekly installments, confirmed receipts, and remaining balances without paper ledgers. Connect borrower repayments, field officer cash confirmation, branch closing, and NGO head office oversight on one shared ledger.'
-              : 'কাগজের খাতা ছাড়াই নিজের কিস্তি, নিশ্চিত রসিদ ও বাকি টাকা দেখুন এবং সহজে অনলাইনে কিস্তি পরিশোধ করুন। এক জায়গায় ঋণগ্রহীতা, মাঠকর্মী, শাখা ও এনজিও হেড অফিসের হিসাব।'}
+            {tr(lang,
+              'আমিনা এ সপ্তাহের কিস্তির ৩০০ টাকা দেন মোবাইল ওয়ালেটে, ২০০ টাকা নগদে। কাগজের পাসবই, মাঠকর্মীর শিট আর শাখার খাতায় তখন তিন রকম হিসাব দাঁড়ায়। আশ্বাসে ঋণগ্রহীতা, মাঠকর্মী, শাখা আর হেড অফিস সবাই একই হিসাব দেখেন।',
+              'Amina pays ৳300 of this week’s installment by mobile wallet and ৳200 in cash. The paper passbook, the field sheet and the branch register end up with three different stories. With Ashshash, the borrower, the officer, the branch and head office all see the same one.',
+              lang === 'bi' ? 'bn' : undefined)}
           </p>
-
-          <div className="landing-demo">
-            <span className="quick-accounts__label">
-              {tr(lang, 'ডেমো শুরুর ধাপ বেছে নিন', 'Choose starting scenario')}
-            </span>
-            <div className="help-actions">
-              <Button variant="blue" onClick={() => onStartScenario('before-repayment')}>
-                {tr(lang, `কিস্তির আগে শুরু (আমিনা ${fmtMoney(500, 'bn')})`, 'Before repayment (Amina ৳500)')}
-              </Button>
-              <Button variant="soft-terra" icon="cash" onClick={() => onStartScenario('at-handover')}>
-                {tr(lang, `নগদ হস্তান্তর থেকে শুরু (${fmtMoney(200, 'bn')})`, 'At cash handover (Central ৳200)')}
-              </Button>
-            </div>
-            <small>
-              {lang === 'en'
-                ? 'Active scenario: ' + (data.scenario === 'at-handover' ? 'At cash handover' : 'Before repayment') + ' · Central (৳300+৳200) + River (৳700+৳400) = ৳1,600 NGO repayments'
-                : 'বর্তমান ডেমো: ' + (data.scenario === 'at-handover' ? 'নগদ হস্তান্তর ধাপ' : 'কিস্তির আগে') + ` · কেন্দ্রীয় (${fmtMoney(300, 'bn')}+${fmtMoney(200, 'bn')}) + নদী শাখা (${fmtMoney(700, 'bn')}+${fmtMoney(400, 'bn')}) = ${fmtMoney(1600, 'bn')} মোট আদায়`}
-            </small>
+          {lang === 'bi' && <p className="landing-lead landing-lead--en">Amina pays ৳300 of this week’s installment by mobile wallet and ৳200 in cash. The paper passbook, the field sheet and the branch register end up with three different stories. With Ashshash, everyone sees the same one.</p>}
+          <div className="help-actions">
+            <a className="btn btn--terra" href="#/story/borrower">▶ {tr(lang, 'আমিনার গল্প দিয়ে শুরু করুন', 'Start with Amina’s story')}</a>
+            <a className="btn" href="#try" onClick={(event) => { event.preventDefault(); document.getElementById('try')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>
+              {tr(lang, 'নিজে চালিয়ে দেখুন', 'Try it yourself')} ↓
+            </a>
           </div>
+        </div>
 
-          <div className="role-guide" aria-label="Choose your role">
-            {portals.map((item) => {
-              const active = item.id === activePortal.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => selectPortal(item.id)}
-                  aria-pressed={active}
-                  className={`role-guide__item ${item.accent === 'terra' ? 'role-guide__item--terra' : ''} ${active ? 'is-active' : ''}`}
-                >
-                  <span className="role-guide__text">
-                    <b>{tr(lang, item.bn, item.en)}</b>
-                    <small>{tr(lang, item.descBn, item.descEn, lang === 'en' ? 'en' : 'bn')}</small>
-                  </span>
+        <figure className="card home-ledger" aria-label="Amina's ৳500 installment">
+          <figcaption>
+            <small>{tr(lang, 'আমিনার এ সপ্তাহের কিস্তি', 'Amina’s installment this week')}</small>
+            <strong>{fmtMoney(500, lang === 'bn' ? 'bn' : 'en')}</strong>
+          </figcaption>
+          <div className="home-ledger__bar" aria-hidden="true">
+            <span className="home-ledger__wallet" />
+            <span className="home-ledger__cash" />
+          </div>
+          <ul className="home-ledger__rows">
+            <li><span className="home-ledger__dot home-ledger__dot--wallet" /><span>{tr(lang, 'মোবাইল ওয়ালেট', 'Mobile wallet')}<small>W-J6MT</small></span><b>{fmtMoney(300, lang === 'bn' ? 'bn' : 'en')}</b></li>
+            <li><span className="home-ledger__dot home-ledger__dot--cash" /><span>{tr(lang, 'নগদ, জামালের হাতে', 'Cash, to Jamal')}<small>C-K7Q4</small></span><b>{fmtMoney(200, lang === 'bn' ? 'bn' : 'en')}</b></li>
+            <li className="home-ledger__total"><span />{tr(lang, 'বাকি', 'Left to pay')}<b>{fmtMoney(0, lang === 'bn' ? 'bn' : 'en')}</b></li>
+          </ul>
+          <p className="home-ledger__note">{tr(lang, 'দুই পথে দেওয়া টাকা একই কিস্তিতে ওঠে। দুটোর রসিদই আমিনার ফোনে।', 'Both payments land on the same installment, with both receipts on Amina’s phone.')}</p>
+        </figure>
+      </section>}
+
+      {!embedded && <StoryCards lang={lang} />}
+
+      <main id="main" tabIndex="-1" className="landing-grid">
+        {!embedded && <section className="landing-intro home-try" id="try" aria-label="Try it yourself">
+          <span className="quick-accounts__label">{tr(lang, 'নিজে চালিয়ে দেখুন', 'Try it yourself')}</span>
+          <h2 className="home-try__title">{tr(lang, 'যেকোনো ভূমিকায় ঢুকে নিজে ক্লিক করে দেখুন', 'Sign in as anyone and click around')}</h2>
+          <p className="landing-lead">
+            {tr(lang,
+              'ডেমো অ্যাকাউন্টে চাপলেই আইডি আর পাসকোড বসে যায়। চারটা ভূমিকা একই খাতা ব্যবহার করে, তাই একজনের কাজ সঙ্গে সঙ্গে অন্যজনের পর্দায় দেখা যায়।',
+              'Tap a demo account and the ID and passcode fill in for you. All four roles share one ledger, so what one person does shows up on the others’ screens straight away.')}
+          </p>
+          <ul className="home-try__roles">
+            {portals.map((item) => (
+              <li key={item.id}>
+                <button type="button" aria-pressed={item.id === activePortal.id} onClick={() => selectPortal(item.id)}>
+                  <b>{tr(lang, item.bn, item.en)}</b>
+                  <small>{tr(lang, item.descBn, item.descEn, lang === 'en' ? 'en' : 'bn')}</small>
                 </button>
-              );
-            })}
-          </div>
-        </section>
+              </li>
+            ))}
+          </ul>
+        </section>}
 
         <section className="card auth-card" aria-label="Sign in">
           <div className="portal-switch" role="group" aria-label="Choose account type" style={{ '--active-portal': activeIndex }}>
@@ -271,10 +283,13 @@ export function Landing({ data, lang, setLang, theme, toggleTheme, onSignIn, onS
         </section>
       </main>
 
-      <footer className="landing-footer">
-        <span>Ashshash (আশ্বাস) · {tr(lang, 'সিমুলেটেড ডেমো (ওয়ালেট, SMS, আমন্ত্রণ ও AI সিমুলেটেড)', 'Simulated demo (wallet, SMS, invites, and AI advisory)')}</span>
-        <span>{NGO_NAME} · 30 Nov 2026 (BDT)</span>
-      </footer>
+      {!embedded && <footer className="landing-footer">
+        <span>{tr(lang, 'সব নাম ও লেনদেন কাল্পনিক। ওয়ালেট, SMS আর AI সংকেত এই ডেমোতে সিমুলেটেড।', 'All names and payments are fictional. Wallet, SMS and the AI flag are simulated in this demo.')}</span>
+        <span className="landing-footer__end">
+          {modified && <span>{tr(lang, 'আপনার ক্লিক করা পরিবর্তন সংরক্ষিত আছে', 'Your changes are saved in this browser')}</span>}
+          <Button icon="refresh" onClick={onReset}>{tr(lang, 'ডেমো রিসেট', 'Reset demo')}</Button>
+        </span>
+      </footer>}
     </div>
   );
 }

@@ -4,5 +4,6 @@ import { App } from './App.jsx';
 import './styles.css';
 import './overview.css';
 import './landing.css';
+import './story/story.css';
 
 createRoot(document.getElementById('root')).render(<App />);

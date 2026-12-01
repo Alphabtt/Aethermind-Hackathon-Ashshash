@@ -1,4 +1,4 @@
-const LANG_KEY = 'ashshash:lang';
+const LANG_KEY = 'ashshash:lang-v2'; // v2: everyone starts in Bangla + English
 const VALID_LANGS = ['bn', 'bi', 'en'];
 const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
 
@@ -30,6 +30,7 @@ export function getLang() {
 export function setLang(next) {
   if (!VALID_LANGS.includes(next) || next === currentLang) return;
   currentLang = next;
+  if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('embed') === '1') { langListeners.forEach((listener) => listener()); return; }
   try { localStorage.setItem(LANG_KEY, next); } catch { /* Session language active. */ }
   langListeners.forEach((listener) => listener());
 }

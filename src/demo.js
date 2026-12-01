@@ -20,6 +20,8 @@ export const CASH_REF_AMINA = 'C-K7Q4';
 
 const KEY = 'ashshash:round-1-v4';
 const SESSION_KEY = 'ashshash:session-v4';
+// Story frames (?embed=1) run on a private in-memory ledger and never touch the visitor's saved demo.
+export const EMBED = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('embed') === '1';
 const OPAQUE_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 
 export function opaqueRef(prefix, seedText) {
@@ -642,7 +644,7 @@ export function branchManagerFor(state, branchId) {
   return (state.staff ?? DEFAULT_STAFF).find((s) => s.branchId === branchId && s.permRole === 'manager' && s.status === 'active') ?? null;
 }
 
-export function newDemo(scenario = 'before-repayment', guided = false) {
+export function newDemo(scenario = 'before-repayment') {
   const atHandover = scenario === 'at-handover';
 
   const baseTransactions = [
@@ -706,7 +708,6 @@ export function newDemo(scenario = 'before-repayment', guided = false) {
   return {
     version: 4,
     scenario,
-    guided,
     cutoffPassed: atHandover,
     offline: false,
     businessDate: DEMO_DATE,
@@ -1257,14 +1258,8 @@ function actorMeta(actorId, state) {
 
 export function update(state, action) {
   switch (action.type) {
-    case 'startDemo':
-      return newDemo(action.scenario ?? state.scenario ?? 'before-repayment', true);
-
     case 'reset':
-      return newDemo(action.scenario ?? state.scenario ?? 'before-repayment', Boolean(action.guided));
-
-    case 'dismissGuide':
-      return state.guided ? { ...state, guided: false } : state;
+      return newDemo(action.scenario ?? state.scenario ?? 'before-repayment');
 
     case 'setActingReviewer':
       return action.id && accountById(action.id, state) ? { ...state, actingReviewerId: action.id } : state;
@@ -2604,6 +2599,7 @@ export function update(state, action) {
 }
 
 function readStored() {
+  if (EMBED) return null;
   try {
     const stored = JSON.parse(localStorage.getItem(KEY));
     return stored?.version === 4 ? stored : null;
@@ -2612,7 +2608,7 @@ function readStored() {
   }
 }
 
-let snapshot = readStored() ?? newDemo('before-repayment', false);
+let snapshot = readStored() ?? newDemo('before-repayment');
 const listeners = new Set();
 const publish = (next) => {
   snapshot = next;
@@ -2620,6 +2616,7 @@ const publish = (next) => {
 };
 
 function readSession() {
+  if (EMBED) return null;
   try {
     const stored = localStorage.getItem(SESSION_KEY);
     return stored ? accountById(stored, snapshot) : null;
@@ -2635,10 +2632,10 @@ const publishSession = (next) => {
   sessionListeners.forEach((l) => l());
 };
 
-if (typeof window !== 'undefined') {
+if (typeof window !== 'undefined' && !EMBED) {
   window.addEventListener('storage', (event) => {
     if (event.key === KEY || event.key === null) {
-      publish(readStored() ?? newDemo('before-repayment', false));
+      publish(readStored() ?? newDemo('before-repayment'));
       publishSession(readSession());
     }
     if (event.key === SESSION_KEY || event.key === null) publishSession(readSession());
@@ -2675,14 +2672,25 @@ export function signInAccount(account) {
   if (!account) return null;
   const resolved = accountById(account.id, snapshot) ?? account;
   if (resolved.status === 'inactive') return null;
-  try { localStorage.setItem(SESSION_KEY, resolved.id); } catch { /* Session active in memory. */ }
+  if (!EMBED) try { localStorage.setItem(SESSION_KEY, resolved.id); } catch { /* Session active in memory. */ }
   publishSession(resolved);
   return resolved;
 }
 
 export function signOutAccount() {
-  try { localStorage.removeItem(SESSION_KEY); } catch { /* Session cleared. */ }
+  if (!EMBED) try { localStorage.removeItem(SESSION_KEY); } catch { /* Session cleared. */ }
   publishSession(null);
+}
+
+/** Build a demo state by replaying actions on a fresh scenario. An action may be a function of the current state. */
+export function buildState(scenario, actions = []) {
+  return actions.reduce((state, action) => update(state, typeof action === 'function' ? action(state) : action), newDemo(scenario));
+}
+
+/** Replace the whole ledger (story frames, or "open this moment in the full app"). */
+export function replaceDemo(next) {
+  if (!EMBED) try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* In-memory demo active. */ }
+  publish(next);
 }
 
 export function isModified(state) {
@@ -2705,13 +2713,13 @@ export async function dispatch(action) {
     const current = readStored() ?? snapshot;
     const next = update(current, action);
     if (next === current) return false;
-    try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* In-memory demo active. */ }
+    if (!EMBED) try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* In-memory demo active. */ }
     publish(next);
     // Refresh session snapshot so manager branch reassignment takes effect live!
     if (sessionSnapshot) {
       const updatedAcc = accountById(sessionSnapshot.id, next);
       if (updatedAcc?.status === 'inactive') {
-        try { localStorage.removeItem(SESSION_KEY); } catch {}
+        if (!EMBED) try { localStorage.removeItem(SESSION_KEY); } catch {}
         publishSession(null);
       } else if (updatedAcc) {
         publishSession(updatedAcc);
@@ -2720,5 +2728,5 @@ export async function dispatch(action) {
     return true;
   }
 
-  return navigator.locks ? navigator.locks.request(KEY, commit) : commit();
+  return navigator.locks && !EMBED ? navigator.locks.request(KEY, commit) : commit();
 }

@@ -104,7 +104,7 @@ function WalletPayForm({ data, borrower, lang, perform, close }) {
     <div className="preset-row" role="group" aria-label="Quick payment amounts">
       {[300, current.remaining].filter((val, idx, arr) => val > 0 && val <= current.remaining && arr.indexOf(val) === idx).map((preset) => (
         <button key={preset} type="button" aria-pressed={Number(amount) === preset} onClick={() => { setAmount(preset); setError(''); }}>
-          {fmtMoney(preset, lang)} {preset === current.remaining ? tr(lang, '· সম্পূর্ণ', '· Full') : tr(lang, '· আংশিক', '· Partial')}
+          {fmtMoney(preset, lang)} · {preset === current.remaining ? tr(lang, 'সম্পূর্ণ', 'Full') : tr(lang, 'আংশিক', 'Partial')}
         </button>
       ))}
     </div>
@@ -773,30 +773,21 @@ function RescheduleRequestForm({ data, borrower, account, perform, close }) {
   </form>;
 }
 
-function ResetModal({ data, account, lang, perform, close, go }) {
-  const [scenario, setScenario] = useState(data.scenario ?? 'before-repayment');
+function ResetModal({ account, lang, perform, close, go }) {
   return <div className="detail-stack">
-    <p className="muted">{tr(lang, 'কোন ধাপে ডেমো রিসেট করতে চান বেছে নিন:', 'Select which starting scenario to restore:')}</p>
-    <div className="preset-row" role="group" aria-label="Reset scenario">
-      <button type="button" aria-pressed={scenario === 'before-repayment'} onClick={() => setScenario('before-repayment')}>
-        {tr(lang, 'কিস্তির আগে (আমিনা ৳500)', 'Before repayment (Amina ৳500)')}
-      </button>
-      <button type="button" aria-pressed={scenario === 'at-handover'} onClick={() => setScenario('at-handover')}>
-        {tr(lang, 'নগদ হস্তান্তর ধাপে (কেন্দ্রীয় ৳200)', 'At cash handover (Central ৳200)')}
-      </button>
-    </div>
+    <p className="muted">{tr(lang, 'সব ডেমো তথ্য শুরুর অবস্থায় ফিরবে: আমিনার ৳৫০০ বাকি, কোনো পেমেন্ট হয়নি।', 'All demo data goes back to the start: Amina owes ৳500 and nothing has been paid.')}</p>
     <div className="form-actions">
       <Button onClick={close}>{tr(lang, 'বাতিল', 'Cancel')}</Button>
       <Button
         variant="terra"
         icon="refresh"
         onClick={async () => {
-          await perform({ type: 'reset', scenario, guided: data.guided }, tr(lang, `ডেমো রিসেট সম্পন্ন (${scenario === 'at-handover' ? 'নগদ হস্তান্তর' : 'কিস্তির আগে'})।`, `Demo restored to "${scenario === 'at-handover' ? 'At cash handover' : 'Before repayment'}".`));
+          await perform({ type: 'reset', scenario: 'before-repayment' }, tr(lang, 'ডেমো শুরুর অবস্থায় ফিরেছে।', 'Demo reset to the start.'));
           close();
           if (account) go(account.homeRoute);
         }}
       >
-        {tr(lang, 'রিসেট নিশ্চিত করুন', 'Reset Demo')}
+        {tr(lang, 'রিসেট করুন', 'Reset demo')}
       </Button>
     </div>
   </div>;

@@ -142,6 +142,20 @@ Full specification and visual breakdown are in [PROJECT_DOCUMENTATION.pdf](./PRO
 
 ## Tools & Assets Used
 
-- **React 19**, **Vite 8**, **GSAP 3**
-- **Noto Sans Bengali** and **Urbanist** web fonts (stored locally in `public/fonts/`)
-- Pure browser Office Open XML (`.xlsx`) and UTF-8 `.csv` exporter (`src/export.js`)
+- **React 19** and **Vite 8** (MIT licensed), **GSAP 3** (free under GreenSock’s standard no-charge license)
+- **Noto Sans Bengali** and **Urbanist** web fonts, stored locally in `public/fonts/` (SIL Open Font License; licence files included)
+- Pure browser Office Open XML (`.xlsx`) and UTF-8 `.csv` exporter (`src/export.js`), written for this project
+- No outside APIs are called. The mobile wallet, Bangla SMS, staff invitations and the BRAC Dabi AI flag are simulated in the browser for Round 1.
+
+## AI Tools Used
+
+As required by the Aethermind rulebook (section 7.2), these AI tools helped write code and text for this repository:
+
+| Tool | What it was used for |
+|---|---|
+| **OpenAI Codex** | Helped build the original Round 1 frontend mockup (the four role workspaces, demo ledger and dialogs). |
+| **Claude Code (Anthropic)** | Helped build the scroll-driven role stories (`src/story/`), the redesigned home page, fixes to the phone layout, and the Bangla and English story captions. |
+
+## License
+
+Released under the [MIT License](./LICENSE).

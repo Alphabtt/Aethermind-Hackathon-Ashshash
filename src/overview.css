@@ -155,4 +155,9 @@
   .range { width: 100%; }
   .chart-legend { margin-left: 0; width: 100%; }
   .capsules { padding-left: 32px; }
+  /* 7-day chart: stack weekday above date so labels fit under narrow bars */
+  .capsules--week { padding-bottom: 44px; }
+  .capsules--week .capsules__grid { bottom: 44px; }
+  .capsules--week .capsule-label { bottom: -42px; padding: 2px 4px; line-height: 1.2; text-align: center; }
+  .capsules--week .capsule-label__wd { display: block; }
 }

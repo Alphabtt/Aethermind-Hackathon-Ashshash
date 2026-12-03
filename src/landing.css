@@ -322,12 +322,21 @@
   .landing {
     padding: 16px 16px 24px;
   }
+  .landing-top { gap: 8px; }
+  .landing-brand { min-width: 0; gap: 8px; }
+  .landing-brand__text { min-width: 0; }
+  .landing-brand__text small { display: none; }
+  .landing-top__tools { flex: none; gap: 6px; }
+  .landing-brand__title { min-width: 0; overflow: hidden; }
   .auth-card {
     padding: 20px;
   }
   .quick-list {
     grid-template-columns: 1fr;
   }
+}
+@media (width <= 430px) {
+  .landing-brand__bn { display: none; }
 }
 
 /* ===== Home page: hero, the ৳500 example, try-it-yourself ===== */

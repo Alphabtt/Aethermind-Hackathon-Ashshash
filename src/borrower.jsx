@@ -1,6 +1,6 @@
 import React from 'react';
 import { Button, CardHead, FeedRow, Icon, NotificationCopy, Status } from './ui.jsx';
-import { activeSchedule, borrowerHistory, DEMO_DATE, formatDate, PRIMARY_ID, statement } from './demo.js';
+import { activeSchedule, borrowerHistory, formatDate, PRIMARY_ID, promiseStatus, statement } from './demo.js';
 import { bnDigits, fmtMoney, statusLabel, tr } from './i18n.js';
 
 function PassbookList({ data, borrower, current, lang, open, go }) {
@@ -473,13 +473,33 @@ export function BorrowerHelp({ data, borrower, lang, open, go }) {
                 <b>{fmtMoney(p.amount, lang)} · {formatDate(p.promisedDate)}</b>
                 <small>{p.note || tr(lang, 'ফলো-আপ রেকর্ড', 'Follow-up record')}</small>
               </div>
-              <Status tone={DEMO_DATE > p.promisedDate && remaining > 0 ? 'warn' : 'info'}>
-                {remaining === 0 ? statusLabel(lang, 'kept') : DEMO_DATE > p.promisedDate ? statusLabel(lang, 'missed') : statusLabel(lang, 'open')}
-              </Status>
+              {(() => {
+                const st = promiseStatus(p, current);
+                return <Status tone={st === 'kept' ? 'good' : st === 'missed' ? 'warn' : 'info'}>{statusLabel(lang, st)}</Status>;
+              })()}
             </div>
           ))}
         </div>
       </section>
     )}
+
+    <section className="card">
+      <CardHead
+        title={tr(lang, 'নতুন ঋণের আবেদন (প্রিভিউ)', 'Loan application (preview)')}
+        subtitle={tr(lang, 'পরবর্তী ধাপের কাজ। রাউন্ড ১-এ শুধু নমুনা ফর্ম, কিছু জমা হয় না।', 'Later origination workflow. Round 1 shows a sample form only; nothing is submitted.')}
+      >
+        <Status tone="plain">{tr(lang, 'সিমুলেটেড', 'Simulated')}</Status>
+      </CardHead>
+      <div className="inline-2col">
+        <label className="field"><span>{tr(lang, 'সদস্য কোড', 'Member code')}</span><input type="text" value={borrower.code} readOnly /></label>
+        <label className="field"><span>{tr(lang, 'চাওয়া ঋণ (৳)', 'Requested amount (৳)')}</span><input type="number" defaultValue={20000} disabled /></label>
+      </div>
+      <label className="field"><span>{tr(lang, 'ঋণের উদ্দেশ্য', 'Loan purpose')}</span><input type="text" defaultValue={tr(lang, 'সেলাই মেশিন ও কাপড় কেনা', 'Buy a sewing machine and fabric')} disabled /></label>
+      <ol className="step-list">
+        <li>{tr(lang, 'সদস্য পরিমাণ ও উদ্দেশ্য জমা দেন', 'Borrower submits the amount and purpose')}</li>
+        <li>{tr(lang, 'মাঠকর্মী আয়, স্থিতি, খরচ ও বিদ্যমান ঋণ যাচাই করেন', 'Field officer verifies income, stability, expenses and existing debt')}</li>
+        <li>{tr(lang, 'শাখা ব্যবস্থাপক সামর্থ্য দেখে শর্ত ও সূচি ঠিক করেন', 'Branch manager reviews affordability and sets the terms and schedule')}</li>
+      </ol>
+    </section>
   </div>;
 }

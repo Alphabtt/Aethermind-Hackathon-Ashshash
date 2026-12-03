@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Avatar, Brand, Button, Icon, IconButton, LanguageSwitch } from './ui.jsx';
+import { Avatar, Button, Logo, Icon, IconButton, LanguageSwitch } from './ui.jsx';
 import { allAccounts, authenticate, isModified } from './demo.js';
 import { fmtMoney, tr } from './i18n.js';
 import { StoryCards } from './story/StoryPage.jsx';
@@ -117,14 +117,8 @@ export function Landing({ data, lang, setLang, theme, toggleTheme, onSignIn, onR
     <div className={`landing ${embedded ? 'landing--embed' : ''}`}>
       <header className="landing-top">
         <div className="landing-brand">
-          <Brand />
-          <div className="landing-brand__text">
-            <div className="landing-brand__title">
-              <b>Ashshash</b>
-              <span className="landing-brand__bn" lang="bn">আশ্বাস</span>
-            </div>
-            <small>{tr(lang, 'ক্ষুদ্রঋণ এনজিওর কিস্তির হিসাব', 'Repayments for microfinance NGOs')}</small>
-          </div>
+          <Logo className="landing-logo" />
+          <small className="landing-brand__tag">{tr(lang, 'ক্ষুদ্রঋণ এনজিওর কিস্তির হিসাব', 'Repayments for microfinance NGOs')}</small>
         </div>
         <div className="landing-top__tools">
           <LanguageSwitch lang={lang} onChange={setLang} />

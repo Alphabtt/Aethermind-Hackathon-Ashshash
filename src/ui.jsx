@@ -3,7 +3,6 @@ import gsap from 'gsap';
 import { bnDigits, fmtMoney, tr } from './i18n.js';
 
 const glyphs = {
-  brand: <><rect x="4.5" y="3.5" width="15" height="17" rx="2.5" /><path d="M8.5 3.5v17M11.2 12.4l1.9 1.9 3.8-4" /></>,
   home: <path d="m3.5 10 8.5-7 8.5 7v9a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z" />,
   nodes: <><circle cx="5.5" cy="12" r="2.5" /><circle cx="18.5" cy="6" r="2.5" /><circle cx="18.5" cy="18" r="2.5" /><path d="M8 12h3.5c1.5 0 2-1 2.5-2.5S15 6 16 6M11.5 12c1.5 0 2 1 2.5 2.5S15 18 16 18" /></>,
   activity: <path d="M3 12h4l3-7 4 14 3-7h4" />,
@@ -67,8 +66,17 @@ export function IconButton({ icon, label, className = '', children, ...props }) 
   return <button type="button" className={`ibtn ${className}`} aria-label={label} title={label} {...props}><Icon name={icon} size={18} />{children}</button>;
 }
 
+const asset = (file) => `${import.meta.env.BASE_URL}${file}`;
+
 export function Brand() {
-  return <span className="brand-mark"><Icon name="brand" size={20} /></span>;
+  return <span className="brand-mark"><img src={asset('mark.svg')} alt="" width="26" height="26" /></span>;
+}
+
+export function Logo({ className = '' }) {
+  return <span className={`logo ${className}`}>
+    <img className="logo__img logo__img--light" src={asset('logo.svg')} alt="Ashshash (আশ্বাস)" />
+    <img className="logo__img logo__img--dark" src={asset('logo-dark.svg')} alt="" aria-hidden="true" />
+  </span>;
 }
 
 export function Avatar({ initials, tone = 'blue' }) {

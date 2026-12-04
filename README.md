@@ -2,6 +2,8 @@
 
 An interactive, frontend-only Round 1 mockup of **আশ্বাস (Ashshash)** — a unified Bangladeshi microloan repayment, digital passbook, branch closing, and NGO administration platform. All four roles sign in through one shared landing page (`#/`) and operate on a single resettable, browser-persisted ledger (`localStorage`) using Bangladeshi Taka (`৳`) and Bangladesh Time (BDT).
 
+**Live mockup:** https://aethermind-hackathon-ashshash.vercel.app
+
 ---
 
 ## Run Locally

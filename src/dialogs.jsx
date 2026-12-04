@@ -127,6 +127,7 @@ function CashConfirmDrawer({ data, borrower, account, lang, perform, open }) {
   const [channel, setChannel] = useState('sms');
   const [codeInput, setCodeInput] = useState('');
   const [assistantName, setAssistantName] = useState('Branch Desk Witness');
+  const [consent, setConsent] = useState(false);
   const [editAmount, setEditAmount] = useState(draft?.amount ?? current.remaining);
   const [showEditAmount, setShowEditAmount] = useState(false);
   const [feedback, setFeedback] = useState(null);
@@ -268,9 +269,11 @@ function CashConfirmDrawer({ data, borrower, account, lang, perform, open }) {
         {channel === 'assisted' && (
           <div className="detail-stack detail-stack--tight">
             <div className="detail-flag"><Icon name="users" size={18} /><div><b>{tr(lang, 'শাখা সহায়তায় নিশ্চিতকরণ (সিমুলেটেড)', 'Branch-assisted confirmation (simulated)')}</b><p>Amount read aloud in Bangla and verified with an assisting witness.</p></div></div>
-            <label className="field"><span>Assisting witness</span><input type="text" value={assistantName} onChange={(e) => setAssistantName(e.target.value)} /></label>
+            <label className="field"><span>{tr(lang, 'সহায়ক সাক্ষী (আদায়কারী নন)', 'Assisting witness (not the collector)')}</span><input type="text" value={assistantName} onChange={(e) => setAssistantName(e.target.value)} /></label>
+            <Summary entries={[[tr(lang, 'নগদ স্লিপ রেফারেন্স', 'Cash slip reference'), `SLIP-${draft.draftRef}`]]} />
+            <label className="check-inline"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} /> <span>{tr(lang, 'সদস্য সাক্ষী ব্যবহারে সম্মতি দিয়েছেন এবং পরিমাণ নিজে বলেছেন', 'Borrower consented to the witness and stated the amount themselves')}</span></label>
             <label className="field"><span>Code ({draft.code})</span><input type="text" inputMode="numeric" value={codeInput} onChange={(e) => setCodeInput(e.target.value)} /></label>
-            <div className="form-actions"><Button variant="terra" icon="check" onClick={() => handleConfirm(codeInput || draft.code)}>{tr(lang, 'নিশ্চিতকরণ সম্পন্ন', 'Confirm assisted')}</Button></div>
+            <div className="form-actions"><Button variant="terra" icon="check" disabled={!consent || !assistantName.trim()} onClick={() => handleConfirm(codeInput || draft.code)}>{tr(lang, 'নিশ্চিতকরণ সম্পন্ন', 'Confirm assisted')}</Button></div>
           </div>
         )}
       </>
@@ -776,19 +779,26 @@ function RescheduleRequestForm({ data, borrower, account, perform, close }) {
 function ResetModal({ account, lang, perform, close, go }) {
   return <div className="detail-stack">
     <p className="muted">{tr(lang, 'সব ডেমো তথ্য শুরুর অবস্থায় ফিরবে: আমিনার ৳৫০০ বাকি, কোনো পেমেন্ট হয়নি।', 'All demo data goes back to the start: Amina owes ৳500 and nothing has been paid.')}</p>
+    <p className="muted">{tr(lang, 'অথবা “নগদ হস্তান্তরে” থেকে শুরু করুন: ওয়ালেট ৳৩০০ ও নগদ ৳২০০ পোস্ট হয়েছে, শাখা হস্তান্তর বাকি।', 'Or start “At cash handover”: the ৳300 wallet and ৳200 cash are posted and the branch handover is next.')}</p>
     <div className="form-actions">
       <Button onClick={close}>{tr(lang, 'বাতিল', 'Cancel')}</Button>
-      <Button
-        variant="terra"
-        icon="refresh"
-        onClick={async () => {
-          await perform({ type: 'reset', scenario: 'before-repayment' }, tr(lang, 'ডেমো শুরুর অবস্থায় ফিরেছে।', 'Demo reset to the start.'));
-          close();
-          if (account) go(account.homeRoute);
-        }}
-      >
-        {tr(lang, 'রিসেট করুন', 'Reset demo')}
-      </Button>
+      {[
+        ['at-handover', 'soft-blue', tr(lang, 'নগদ হস্তান্তরে', 'At cash handover'), tr(lang, 'ডেমো নগদ হস্তান্তর ধাপে সেট হয়েছে।', 'Demo set to the cash handover step.')],
+        ['before-repayment', 'terra', tr(lang, 'পরিশোধের আগে', 'Before repayment'), tr(lang, 'ডেমো শুরুর অবস্থায় ফিরেছে।', 'Demo reset to the start.')],
+      ].map(([scenario, variant, label, msg]) => (
+        <Button
+          key={scenario}
+          variant={variant}
+          icon="refresh"
+          onClick={async () => {
+            await perform({ type: 'reset', scenario }, msg);
+            close();
+            if (account) go(account.homeRoute);
+          }}
+        >
+          {label}
+        </Button>
+      ))}
     </div>
   </div>;
 }

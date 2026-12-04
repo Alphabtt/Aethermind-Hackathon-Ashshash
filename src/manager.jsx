@@ -86,7 +86,7 @@ function CapsulePlot({ periods, maximum, goal, range, lang, open }) {
     return () => ctx.revert();
   }, [periods, maximum]);
 
-  return <div ref={ref} className={`capsules ${large ? 'capsules--dense' : ''}`} onPointerLeave={() => setTip(null)}>
+  return <div ref={ref} className={`capsules ${large ? 'capsules--dense' : ''} ${range === 'week' ? 'capsules--week' : ''}`} onPointerLeave={() => setTip(null)}>
     <div className="capsules__grid" aria-hidden="true">{[1, .75, .5, .25, 0].map((fraction) => <div key={fraction}><span>{fraction ? `${maximum * fraction / 1000}k` : '0'}</span></div>)}</div>
     <div className="capsules__plot">
       <div className="capsule-target" style={{ bottom: `${goal / maximum * 100}%` }} aria-hidden="true"><b>Target · {fmtMoney(goal, lang)}</b></div>
@@ -97,7 +97,7 @@ function CapsulePlot({ periods, maximum, goal, range, lang, open }) {
             <span className="capsule__total" style={{ '--offset': `${100 - Math.min(100, period.total / maximum * 100)}%` }} />
             <span className="capsule__wallet" style={{ '--offset': `${100 - Math.min(100, period.wallet / maximum * 100)}%` }} />
           </button>
-          <span className="capsule-label" aria-hidden="true">{range === 'week' ? dayLabel.format(period.date).split(' ').slice(0, 2).join(' ') : range === 'quarter' && i === periods.length - 1 ? 'Now' : period.date.getUTCDate()}</span>
+          <span className="capsule-label" aria-hidden="true">{range === 'week' ? (() => { const [wd, day] = dayLabel.format(period.date).split(' '); return <><span className="capsule-label__wd">{wd}</span> {day}</>; })() : range === 'quarter' && i === periods.length - 1 ? 'Now' : period.date.getUTCDate()}</span>
         </div>)}
       </div>
       {selected && <div className="chart-tip" role="tooltip" style={{ left: `${(tip + .5) / periods.length * 100}%`, bottom: `min(calc(${Math.min(100, selected.total / maximum * 100)}% + 12px), calc(100% - 64px))` }}>

@@ -7,6 +7,7 @@ import { accountById, getDemo, replaceDemo, signInAccount, signOutAccount } from
 import { setLang } from '../i18n.js';
 
 export const STORY_SOURCE = 'ashshash-story';
+
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const frames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -244,6 +245,10 @@ export function StoryEmbed({ setOverlay }) {
       parent.postMessage({ source: STORY_SOURCE, type: 'key', dir: ['ArrowUp', 'PageUp'].includes(event.key) || (event.key === ' ' && event.shiftKey) ? -1 : 1 }, '*');
     }
     const onScrollOrResize = () => wakeSpot(400);
+    // Safari scrolls the story page a moment after focus moves in here (to "reveal" the frame).
+    // Tell the story page, so it can undo that jump.
+    const onFocusIn = () => parent.postMessage({ source: STORY_SOURCE, type: 'focus' }, '*');
+    window.addEventListener('focusin', onFocusIn);
     window.addEventListener('message', onMessage);
     window.addEventListener('keydown', onKey);
     window.addEventListener('scroll', onScrollOrResize, { capture: true, passive: true });
@@ -251,6 +256,7 @@ export function StoryEmbed({ setOverlay }) {
     parent.postMessage({ source: STORY_SOURCE, type: 'ready' }, '*');
     return () => {
       window.removeEventListener('message', onMessage);
+      window.removeEventListener('focusin', onFocusIn);
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('scroll', onScrollOrResize, { capture: true });
       window.removeEventListener('resize', onScrollOrResize);

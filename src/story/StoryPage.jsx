@@ -159,6 +159,8 @@ export function StoryPage({ storyId, theme, toggleTheme, onExit }) {
   const mStageRef = useRef(null);
   useEffect(() => { setEndOpen(false); }, [story.id]);
   const swipe = useRef(null);
+  const holdScroll = useRef(0); // until when to undo scroll jumps Safari makes after focus moves inside the frame
+  const ownScroll = useRef(0); // until when a scroll is the story's own (step buttons, keys, auto-play)
 
   const frameRef = useRef(null);
   const stageRef = useRef(null);
@@ -194,6 +196,7 @@ export function StoryPage({ storyId, theme, toggleTheme, onExit }) {
     function onMessage(event) {
       if (event.source !== frameRef.current?.contentWindow || event.data?.source !== STORY_SOURCE) return;
       if (event.data.type === 'ready') setReady((n) => n + 1);
+      if (event.data.type === 'focus') holdScroll.current = performance.now() + 700;
       if (event.data.type === 'key') stepApi.current(event.data.dir);
       if (event.data.type === 'detail') {
         setAuto(false);
@@ -270,6 +273,30 @@ export function StoryPage({ storyId, theme, toggleTheme, onExit }) {
     return () => ro.disconnect();
   }, [isMobile]);
 
+  // Safari: undo the page jump it makes after focus moves inside the frame. Only right after such a focus,
+  // only when the story didn't move the page itself, and only a jump no hand scroll makes in one frame.
+  useEffect(() => {
+    let lastY = scrollY;
+    let lastInput = 0;
+    const input = () => { lastInput = performance.now(); };
+    const onScroll = () => {
+      const now = performance.now();
+      const jump = scrollY - lastY;
+      if (now < holdScroll.current && now > ownScroll.current && (Math.abs(jump) > 250 || (Math.abs(jump) > 120 && now - lastInput > 150))) {
+        window.scrollTo({ top: lastY, behavior: 'instant' });
+        return;
+      }
+      lastY = scrollY;
+    };
+    const opts = { passive: true };
+    window.addEventListener('scroll', onScroll, opts);
+    for (const t of ['wheel', 'touchmove', 'keydown', 'pointerdown']) window.addEventListener(t, input, opts);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      for (const t of ['wheel', 'touchmove', 'keydown', 'pointerdown']) window.removeEventListener(t, input);
+    };
+  }, []);
+
   // Auto-scroll for hands-free viewing or screen recording.
   useEffect(() => {
     if (!auto) return;
@@ -302,6 +329,7 @@ export function StoryPage({ storyId, theme, toggleTheme, onExit }) {
     const card = el?.querySelector('.story-card');
     if (!card) return;
     const behavior = reduceMotion ? 'auto' : 'smooth';
+    ownScroll.current = performance.now() + 1200;
     if (!isMobile) { card.scrollIntoView({ block: 'center', behavior }); return; }
     // Phones: the frame is pinned on top, so place the card just under it.
     const stageBottom = stageRef.current?.closest('.story-stage')?.getBoundingClientRect().bottom ?? 0;

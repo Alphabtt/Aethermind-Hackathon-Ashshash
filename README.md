@@ -1,6 +1,10 @@
 # আশ্বাস (Ashshash) · Aethermind Round 1 Hackathon Mockup
 
+**Team:** JnU Noobs · **Track:** 2.4 FinTech & Financial Inclusion · **UN SDG target:** 8.10
+
 An interactive, frontend-only Round 1 mockup of **আশ্বাস (Ashshash)** — a unified Bangladeshi microloan repayment, digital passbook, branch closing, and NGO administration platform. All four roles sign in through one shared landing page (`#/`) and operate on a single resettable, browser-persisted ledger (`localStorage`) using Bangladeshi Taka (`৳`) and Bangladesh Time (BDT).
+
+**Live mockup:** https://aethermind-hackathon-ashshash.vercel.app
 
 ---
 
@@ -145,6 +149,7 @@ Full specification and visual breakdown are in [PROJECT_DOCUMENTATION.pdf](./PRO
 - **React 19** and **Vite 8** (MIT licensed), **GSAP 3** (free under GreenSock’s standard no-charge license)
 - **Noto Sans Bengali** and **Urbanist** web fonts, stored locally in `public/fonts/` (SIL Open Font License; licence files included)
 - Pure browser Office Open XML (`.xlsx`) and UTF-8 `.csv` exporter (`src/export.js`), written for this project
+- Round 1 pitch deck: written as an HTML page and exported to PDF with headless Chromium, with help from Claude Code (see AI Tools Used)
 - No outside APIs are called. The mobile wallet, Bangla SMS, staff invitations and the BRAC Dabi AI flag are simulated in the browser for Round 1.
 
 ## AI Tools Used

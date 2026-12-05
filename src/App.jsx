@@ -149,7 +149,7 @@ function AppHeader({ account, navItems, route, badge, lang, theme, toggleTheme, 
           {account.role !== 'borrower' && (
             <IconButton icon="search" label="Search" className="ibtn--top" onClick={() => { setShowMenu(false); open({ type: 'finder' }); }} />
           )}
-          <IconButton icon={theme === 'dark' ? 'sun' : 'moon'} label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} className="ibtn--top" onClick={(event) => toggleTheme(event.currentTarget)} />
+          <IconButton icon={theme === 'dark' ? 'sun' : 'moon'} label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} className="ibtn--top ibtn--theme" onClick={(event) => toggleTheme(event.currentTarget)} />
           <IconButton icon="bell" label={unread ? 'Notifications, unread updates' : 'Notifications'} className="ibtn--top" onClick={() => open({ type: 'notifications' })}>
             {unread && <span className="notification-dot" aria-hidden="true" />}
           </IconButton>

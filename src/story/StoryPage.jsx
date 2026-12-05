@@ -107,94 +107,31 @@ export function StoryPage({ storyId, theme, toggleTheme, onExit }) {
   const reduceMotion = useMedia('(prefers-reduced-motion: reduce)');
   const device = isMobile ? 'phone' : story.device;
   const view = VIEWPORTS[device];
-  // Mouse wheel and keys move one step at a time; a trackpad scrolls freely. At the very top and
-  // bottom the story stretches a little and springs back (only there).
+  // The page scrolls natively everywhere (wheel, trackpad, touch), so it behaves the same in Safari,
+  // Chrome and on phones. Arrow keys, Page Up/Down and Space move one step at a time.
   useEffect(() => {
     if (isMobile) return undefined;
-    const root = document.documentElement;
-    root.classList.add('story-page');
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const grid = () => document.querySelector('.story-grid');
-    const maxScroll = () => root.scrollHeight - innerHeight;
-    const atTop = () => scrollY <= 1;
-    const atBottom = () => scrollY >= maxScroll() - 1;
-
-    // --- elastic edges ---
-    let pull = 0;
-    let release = 0;
-    function show(offset, springBack) {
-      const el = grid();
-      if (!el) return;
-      el.style.transition = springBack ? 'transform .65s cubic-bezier(.34, 1.56, .64, 1)' : 'none';
-      el.style.transform = offset ? `translate3d(0, ${offset}px, 0)` : '';
-    }
-    function stretch(dy) {
-      if (calm) return;
-      pull += dy;
-      const offset = -Math.sign(pull) * 110 * (1 - Math.exp(-Math.abs(pull) / 260));
-      show(offset, false);
-      clearTimeout(release);
-      release = setTimeout(() => { pull = 0; show(0, true); }, 130);
-    }
-    function kick(dir) { stretch(dir * 170); }
-
-    // --- one step per mouse notch ---
     let lastStep = -Infinity;
     const step = (dir) => {
       const now = performance.now();
-      if (now - lastStep < 700) return; // a spinning wheel moves one step per glide, never several
+      if (now - lastStep < 350) return;
       lastStep = now;
       // The end card isn't a step, so when it is on screen we are "past" the last step.
       const endTop = document.querySelector('.story-end')?.getBoundingClientRect().top ?? Infinity;
       const current = endTop < innerHeight * 0.5 ? story.steps.length : activeRef.current;
-      const next = current + dir;
-      const atEnd = dir > 0 ? atBottom() && next >= story.steps.length : next < 0 && atTop();
-      if (atEnd) { kick(dir); return; }
-      goToRef.current(Math.max(0, Math.min(story.steps.length, next)));
+      goToRef.current(Math.max(0, Math.min(story.steps.length, current + dir)));
     };
-    const isTrackpad = (event) => (event.wheelDeltaY ? event.wheelDeltaY === -3 * event.deltaY : event.deltaMode === 0);
-
-    // The blocking (non-passive) handler is attached only while a real mouse wheel is in use, so trackpad
-    // scrolling is never held up waiting for JavaScript.
-    let mouseMode = false;
-    function onMouseWheel(event) {
-      if (event.ctrlKey || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
-      if (isTrackpad(event)) { detachMouse(); return; }
-      event.preventDefault();
-      step(Math.sign(event.deltaY));
-    }
-    function attachMouse() { if (!mouseMode) { mouseMode = true; window.addEventListener('wheel', onMouseWheel, { passive: false }); } }
-    function detachMouse() { if (mouseMode) { mouseMode = false; window.removeEventListener('wheel', onMouseWheel); } }
-    function onAnyWheel(event) {
-      if (event.ctrlKey || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
-      if (!isTrackpad(event)) {
-        // First notch of a mouse wheel: start step mode and take this notch as a step too.
-        if (!mouseMode) { attachMouse(); step(Math.sign(event.deltaY)); }
-        return;
-      }
-      detachMouse();
-      if ((atTop() && event.deltaY < 0) || (atBottom() && event.deltaY > 0)) stretch(event.deltaY * 0.6);
-    }
     function onKey(event) {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.target.closest?.('input, textarea, select, button, a, [contenteditable]')) return;
       const forward = ['ArrowDown', 'PageDown'].includes(event.key) || (event.key === ' ' && !event.shiftKey);
       const back = ['ArrowUp', 'PageUp'].includes(event.key) || (event.key === ' ' && event.shiftKey);
       if (!forward && !back) return;
       event.preventDefault();
-      lastStep = -Infinity;
       step(forward ? 1 : -1);
     }
-    window.addEventListener('wheel', onAnyWheel, { passive: true });
     window.addEventListener('keydown', onKey);
     stepApi.current = step;
-    return () => {
-      clearTimeout(release);
-      show(0, false);
-      root.classList.remove('story-page');
-      detachMouse();
-      window.removeEventListener('wheel', onAnyWheel);
-      window.removeEventListener('keydown', onKey);
-    };
+    return () => window.removeEventListener('keydown', onKey);
   }, [isMobile, story]);
 
   const labels = useMemo(() => numberSteps(story.steps), [story]);
@@ -368,7 +305,7 @@ export function StoryPage({ storyId, theme, toggleTheme, onExit }) {
         </div>
         <div className="story-top__tools">
           <Button variant={auto ? 'terra' : 'soft-blue'} icon={auto ? 'close' : 'bolt'} onClick={() => setAuto((v) => !v)}>
-            {auto ? 'থামুন · Stop' : 'নিজে চলুক · Auto-scroll'}
+            {auto ? <><span className="story-auto__bn">থামুন · </span>Stop</> : <><span className="story-auto__bn">নিজে চলুক · </span>Auto-scroll</>}
           </Button>
           <IconButton icon={theme === 'dark' ? 'sun' : 'moon'} label="Switch theme" onClick={(event) => toggleTheme(event.currentTarget)} />
         </div>

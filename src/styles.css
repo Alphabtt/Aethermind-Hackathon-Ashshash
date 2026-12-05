@@ -834,11 +834,14 @@ button:disabled { opacity: .48; cursor: not-allowed; }
 .brac-box__head small { display: block; font-size: var(--fs-sm); color: var(--muted); }
 .brac-box__reason { font-size: var(--fs-md); color: var(--ink); line-height: 1.55; }
 
-.visit-pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--blue); font-weight: 500; }
+.visit-pill svg { flex: none; }
+.queue-row small.visit-pill svg { display: inline; vertical-align: -2px; margin-right: 6px; }
+.visit-pill { display: inline-flex; align-items: flex-start; gap: 6px; max-width: 100%; margin-top: 4px; color: var(--blue); font-weight: 500; }
 [data-theme='dark'] .visit-pill { color: var(--info); }
 .inline-code { font-family: var(--font-latin); font-size: var(--fs-sm); font-weight: 500; color: var(--muted); }
 .check-inline { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-size: var(--fs-md); font-weight: 400; color: var(--muted); cursor: pointer; }
-.check-inline input { width: 18px; height: 18px; min-height: 0; accent-color: var(--blue); }
+.check-inline { align-items: flex-start; }
+.check-inline input, .field .check-inline input { flex: none; width: 18px; height: 18px; min-height: 0; margin: 2px 0 0; padding: 0; border: 0; accent-color: var(--blue); }
 .compact-select { min-height: 40px; padding: 4px 10px; border-radius: var(--r-sm); border: 1px solid var(--line-2); background: var(--card); color: var(--ink); font-size: var(--fs-md); font-weight: 500; }
 .inline-date { display: inline-flex; align-items: center; gap: 8px; }
 .inline-date input { min-height: 40px; padding: 4px 10px; border-radius: var(--r-sm); border: 1px solid var(--line-2); background: var(--card); color: var(--ink); font-size: var(--fs-md); }
@@ -1258,6 +1261,10 @@ button:disabled { opacity: .48; cursor: not-allowed; }
   .balance-pane { padding: 20px; }
   .queue-row { grid-template-columns: auto minmax(0, 1fr) auto; row-gap: 6px; }
   .queue-row .status { grid-column: 2 / -1; grid-row: 2; }
+  .queue-row--detail { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+  .queue-row--detail .queue-row__amount { grid-column: 2; grid-row: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; text-align: left; }
+  .queue-row--detail .queue-row__amount small { margin-top: 0; }
+  .queue-row--detail .status { grid-column: 2; grid-row: 3; justify-self: start; }
   .layer--drawer, .layer--modal { width: 100%; max-height: 92dvh; inset: auto 0 0; margin: 0; border-radius: 16px 16px 0 0; }
   .layer__head { padding: 16px 20px; }
   .layer__body { padding: 16px 20px calc(24px + env(safe-area-inset-bottom)); }
@@ -1272,6 +1279,22 @@ button:disabled { opacity: .48; cursor: not-allowed; }
 /* Narrow phones: the language switch needs the room, the brand mark stays. */
 @media (width <= 430px) {
   .topbar__title { display: none; }
+  .topbar__inner { gap: 8px; padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
+  .topbar__brand { flex: none; }
+  .topbar__tools { gap: 4px; min-width: 0; }
+  .ibtn--top { width: 34px; height: 34px; }
+  .wsbtn--top { padding: 0 3px; }
+  .wsbtn--top > svg { display: none; }
+  .lang-switch--dark { padding: 3px; }
+  .lang-switch--dark button { min-height: 28px; padding: 0 6px; }
+  .summary { gap: 8px; }
+  .summary div { padding: 10px 12px; }
+  .summary dd { font-size: 18px; }
+}
+/* The smallest phones (iPhone SE / mini): theme switching stays in Preferences. */
+@media (width <= 359px) {
+  .ibtn--theme { display: none; }
+  .summary { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Numbered workflow steps (loan application preview) */

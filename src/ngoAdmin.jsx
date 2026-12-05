@@ -456,21 +456,21 @@ export function NgoRules({ data, account, lang, perform }) {
     <section className="card">
       <CardHead title={tr(lang, 'নীতিমালা ডিফল্ট ও ওভাররাইড অনুমতি', 'Defaults and override controls')} subtitle={tr(lang, 'পরিবর্তন কার্যকর তারিখসহ অডিট ইতিহাসে সংরক্ষিত হয়', 'Saved with effective date and recorded in audit history')} />
       <div className="rules-grid">
-        <label className="field">
-          <span>{tr(lang, 'রিমাইন্ডার সময় (দিন আগে)', 'Reminder Timing (days before due)')}</span>
-          <input type="number" min="0" max="7" value={remDays} onChange={(e) => setRemDays(e.target.value)} />
+        <div className="field">
+          <span id="rule-remDays">{tr(lang, 'রিমাইন্ডার সময় (দিন আগে)', 'Reminder Timing (days before due)')}</span>
+          <input aria-labelledby="rule-remDays" type="number" min="0" max="7" value={remDays} onChange={(e) => setRemDays(e.target.value)} />
           <label className="check-inline"><input type="checkbox" checked={allowRem} onChange={(e) => setAllowRem(e.target.checked)} /> {tr(lang, 'ব্যবস্থাপক ওভাররাইড অনুমতি', 'Allow manager override')}</label>
-        </label>
-        <label className="field">
-          <span>{tr(lang, 'বকেয়া সীমা (দিন দেরি)', 'Overdue Threshold (days late)')}</span>
-          <input type="number" min="1" max="30" value={overdueDays} onChange={(e) => setOverdueDays(e.target.value)} />
+        </div>
+        <div className="field">
+          <span id="rule-overdueDays">{tr(lang, 'বকেয়া সীমা (দিন দেরি)', 'Overdue Threshold (days late)')}</span>
+          <input aria-labelledby="rule-overdueDays" type="number" min="1" max="30" value={overdueDays} onChange={(e) => setOverdueDays(e.target.value)} />
           <label className="check-inline"><input type="checkbox" checked={allowOverdue} onChange={(e) => setAllowOverdue(e.target.checked)} /> {tr(lang, 'ব্যবস্থাপক ওভাররাইড অনুমতি', 'Allow manager override')}</label>
-        </label>
-        <label className="field">
-          <span>{tr(lang, 'এস্কেলেশন সীমা (দিন)', 'Escalation Threshold (days)')}</span>
-          <input type="number" min="1" max="14" value={escDays} onChange={(e) => setEscDays(e.target.value)} />
+        </div>
+        <div className="field">
+          <span id="rule-escDays">{tr(lang, 'এস্কেলেশন সীমা (দিন)', 'Escalation Threshold (days)')}</span>
+          <input aria-labelledby="rule-escDays" type="number" min="1" max="14" value={escDays} onChange={(e) => setEscDays(e.target.value)} />
           <label className="check-inline"><input type="checkbox" checked={allowEsc} onChange={(e) => setAllowEsc(e.target.checked)} /> {tr(lang, 'ব্যবস্থাপক ওভাররাইড অনুমতি', 'Allow manager override')}</label>
-        </label>
+        </div>
       </div>
 
       <div className="inline-form-row inline-form-row--end mt-3">

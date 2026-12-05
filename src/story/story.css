@@ -35,7 +35,7 @@
 .story-pick--terra .story-pick__go { color: var(--terra); }
 
 /* --- Story page --- */
-.story { min-height: 100vh; background: var(--bg); color: var(--ink); --story-top: 116px; }
+.story { min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--ink); --story-top: 116px; }
 .story-top {
   position: sticky; top: 0; z-index: 20;
   background: var(--bg);
@@ -87,7 +87,7 @@
 /* Steps column with a vertical timeline */
 .story-steps { position: relative; list-style: none; margin: 0; padding: 18vh 0 0 44px; }
 .story-steps::before {
-  content: ''; position: absolute; left: 15px; top: 18vh; bottom: calc(100vh - var(--story-top)); width: 2px; background: var(--line-2);
+  content: ''; position: absolute; left: 15px; top: 18vh; bottom: calc(100vh - var(--story-top)); bottom: calc(100svh - var(--story-top)); width: 2px; background: var(--line-2);
 }
 .story-step { position: relative; min-height: 72vh; display: flex; align-items: center; }
 .story-step__num {
@@ -125,7 +125,7 @@
 .story-who__item .avatar { width: 26px; height: 26px; font-size: 11px; }
 .story-who__arrow { color: var(--subtle); }
 /* The end card fills the last screen, so at the very bottom it always sits fully in view */
-.story-end { min-height: calc(100vh - var(--story-top)); display: flex; align-items: center; }
+.story-end { min-height: calc(100vh - var(--story-top)); min-height: calc(100svh - var(--story-top)); display: flex; align-items: center; }
 .story-card--end { opacity: 1; cursor: default; }
 .story-card--end .help-actions { margin-top: 16px; }
 
@@ -133,6 +133,7 @@
 .story-stage {
   position: sticky; top: calc(var(--story-top) + 12px);
   height: calc(100vh - var(--story-top) - 24px);
+  height: calc(100svh - var(--story-top) - 24px);
   display: flex; flex-direction: column; gap: 10px; padding-bottom: 4px;
 }
 .story-stage__frame { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; }
@@ -242,7 +243,7 @@ html.is-story-embed, .is-story-embed body { overflow-x: clip; }
   .story-dot span { width: 22px; height: 22px; }
   .story-grid { display: flex; flex-direction: column-reverse; gap: 0; }
   .story-stage {
-    top: var(--story-top); z-index: 5; height: 50vh; padding: 8px var(--gutter);
+    top: var(--story-top); z-index: 5; height: 50vh; height: 50svh; padding: 8px var(--gutter);
     margin: 0 calc(var(--gutter) * -1);
     background: var(--bg); border-bottom: 1px solid var(--line);
   }
@@ -258,6 +259,8 @@ html.is-story-embed, .is-story-embed body { overflow-x: clip; }
 }
 @media (max-width: 600px) {
   .story-cards__grid { grid-template-columns: 1fr; }
+  .story-auto__bn { display: none; }
+  .story-top__row { width: calc(100% - 24px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .story-spot__ring::after { animation: none; }
@@ -268,5 +271,3 @@ html.is-story-embed, .is-story-embed body { overflow-x: clip; }
 .device iframe { pointer-events: none; }
 .story-spot__badge { pointer-events: none !important; cursor: default !important; }
 
-/* The story page does its own gentle bounce at the top and bottom */
-html.story-page { overscroll-behavior-y: none; }

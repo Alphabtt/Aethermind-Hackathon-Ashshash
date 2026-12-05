@@ -497,7 +497,7 @@ export function OfficerFollowUp({ data, account, lang, open }) {
                 <b>{borrower.name} <small className="inline-code">{borrower.code}</small></b>
                 <small>{reasons.join(' · ')}</small>
                 <small className="visit-pill">
-                  <Icon name="clock" size={14} /> {tr(lang, 'পছন্দের সময়:', 'Preferred contact:')} {lang === 'bn' ? borrower.preferredWindowBn : borrower.preferredWindow}
+                  <Icon name="clock" size={14} /><span>{`${tr(lang, 'পছন্দের সময়:', 'Preferred contact:')} ${lang === 'bn' ? borrower.preferredWindowBn : borrower.preferredWindow}`}</span>
                 </small>
               </span>
               <span className="queue-row__amount">

@@ -160,6 +160,7 @@ As required by the Aethermind rulebook (section 7.2), these AI tools helped writ
 |---|---|
 | **OpenAI Codex** | Helped build the original Round 1 frontend mockup (the four role workspaces, demo ledger and dialogs). |
 | **Claude Code (Anthropic)** | Helped build the scroll-driven role stories (`src/story/`), the redesigned home page, fixes to the phone layout, and the Bangla and English story captions. Also helped write the pitch video's animation code, subtitles and sound timing. |
+| **Kokoro TTS** (open-source, Apache-2.0) | Generated the English voiceover in the pitch video. |
 | **Azure AI Speech (speech-to-text)** | Used only to check that the generated narration matched the script. |
 
 ## License

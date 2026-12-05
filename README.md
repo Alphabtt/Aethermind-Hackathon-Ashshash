@@ -162,14 +162,6 @@ As required by the Aethermind rulebook (section 7.2), these AI tools helped writ
 | **Claude Code (Anthropic)** | Helped build the scroll-driven role stories (`src/story/`), the redesigned home page, fixes to the phone layout, and the Bangla and English story captions. Also helped write the pitch video's animation code, subtitles and sound timing. |
 | **Azure AI Speech (speech-to-text)** | Used only to check that the generated narration matched the script. |
 
-### Pitch video tools and assets
-
-The Round 1 pitch video was not made fully by AI. The animation was written by the team in code; the app screens in it are real screenshots of this mockup.
-
-- **Remotion** (animation and rendering) and **FFmpeg** (audio levels and final export)
-- Music from Freesound: "A Positive And Inspiring Ambient" by Muyo5438 and "Hopeful Cinematic Emotional Orchestra Background Music" by EvanBoyerman (both CC BY 4.0); a piano underscore by shqiptarbas (CC0)
-- Sound effects from Freesound (CC0)
-
 ## License
 
 Released under the [MIT License](./LICENSE).

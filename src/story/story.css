@@ -206,6 +206,7 @@
 .is-story-embed { scroll-behavior: auto; }
 html.is-story-embed, .is-story-embed body { overflow-x: clip; }
 .is-story-bare .tabbar { display: none; }
+.is-story-bare .topbar__tools .ibtn--top { display: none; }
 .is-story-bare .app { padding-bottom: 16px; }
 .story-spot { position: fixed; inset: 0; pointer-events: none; z-index: 2147483000; }
 .story-spot { opacity: 0; transition: opacity .3s var(--ease); }

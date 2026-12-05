@@ -374,3 +374,15 @@
   .home-hero { grid-template-columns: 1fr; }
   .home-ledger { max-width: 440px; }
 }
+
+/* Hero buttons: equal, two-line bilingual labels that never wrap mid-phrase */
+.btn-bi { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; text-align: left; }
+.btn-bi b { font-weight: 600; white-space: nowrap; }
+.btn-bi small { margin-top: 2px; font-size: var(--fs-xs); font-weight: 500; opacity: .85; white-space: nowrap; }
+.home-cta { display: grid; grid-template-columns: repeat(2, max-content); gap: 10px; }
+.home-cta .btn { min-height: 56px; padding: 8px 18px; gap: 10px; justify-content: flex-start; width: 100%; }
+@media (width <= 640px) {
+  .home-cta { grid-template-columns: minmax(0, 1fr); }
+  .home-cta .btn { padding: 8px 16px; }
+  .home-cta .btn > span[aria-hidden] { margin-left: auto; order: 2; }
+}

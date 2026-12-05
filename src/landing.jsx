@@ -4,6 +4,13 @@ import { allAccounts, authenticate, isModified } from './demo.js';
 import { fmtMoney, tr } from './i18n.js';
 import { StoryCards } from './story/StoryPage.jsx';
 
+/** Two-line bilingual button label: Bangla on top, English underneath (one line when a single language is chosen). */
+function ctaLabel(lang, bn, en) {
+  if (lang === 'bn') return <span lang="bn">{bn}</span>;
+  if (lang === 'en') return <span>{en}</span>;
+  return <span className="btn-bi"><b lang="bn">{bn}</b><small>{en}</small></span>;
+}
+
 const portals = [
   {
     id: 'borrower',
@@ -139,10 +146,12 @@ export function Landing({ data, lang, setLang, theme, toggleTheme, onSignIn, onR
               lang === 'bi' ? 'bn' : undefined)}
           </p>
           {lang === 'bi' && <p className="landing-lead landing-lead--en">Amina pays ৳300 of this week’s installment by mobile wallet and ৳200 in cash. The paper passbook, the field sheet and the branch register end up with three different stories. With Ashshash, everyone sees the same one.</p>}
-          <div className="help-actions">
-            <a className="btn btn--terra" href="#/story/borrower">▶ {tr(lang, 'আমিনার গল্প দিয়ে শুরু করুন', 'Start with Amina’s story')}</a>
+          <div className="help-actions home-cta">
+            <a className="btn btn--terra" href="#/story/borrower">
+              <span aria-hidden="true">▶</span>{ctaLabel(lang, 'আমিনার গল্প দেখুন', 'Watch Amina’s story')}
+            </a>
             <a className="btn" href="#try" onClick={(event) => { event.preventDefault(); document.getElementById('try')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>
-              {tr(lang, 'নিজে চালিয়ে দেখুন', 'Try it yourself')} ↓
+              {ctaLabel(lang, 'নিজে চালিয়ে দেখুন', 'Try it yourself')}<span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>

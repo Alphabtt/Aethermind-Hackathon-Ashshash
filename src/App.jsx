@@ -184,7 +184,9 @@ function AppHeader({ account, navItems, route, badge, lang, theme, toggleTheme, 
             return (
               <a key={entry.route} href={`#/${entry.route}`} className="subnav__item" aria-current={active ? 'page' : undefined} onClick={(event) => { event.preventDefault(); go(entry.route); }}>
                 <Icon name={entry.icon} size={18} />
-                <span>{tr(lang, entry.bn, entry.en)}</span>
+                {lang === 'bi'
+                  ? <span className="subnav__label"><span lang="bn">{entry.bn}</span><small>{entry.en}</small></span>
+                  : <span>{tr(lang, entry.bn, entry.en)}</span>}
                 {!!countVal && <span className="subnav__count">{countVal}</span>}
               </a>
             );

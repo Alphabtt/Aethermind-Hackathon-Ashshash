@@ -56,9 +56,19 @@ export function Icon({ name, size = 18 }) {
   return <svg aria-hidden="true" className="ico" viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{glyphs[name] ?? glyphs.check}</svg>;
 }
 
+/** A "বাংলা · English" label that, when it has to wrap, breaks between the two languages (never mid-phrase)
+ *  and drops the separator dot at the start of the new line. Other children pass through unchanged. */
+function biLabel(node) {
+  if (typeof node !== 'string') return node;
+  const i = node.indexOf(' · ');
+  if (i <= 0) return node;
+  return <span className="bi"><span>{node.slice(0, i)}</span><span className="bi__en">{node.slice(i + 3)}</span></span>;
+}
+const withBi = (children) => React.Children.map(children, biLabel);
+
 export function Button({ children, icon, variant = '', magnetic: _magnetic = false, className = '', ...props }) {
   return <button type="button" className={`btn ${variant ? `btn--${variant}` : ''} ${className}`} {...props}>
-    {icon && <Icon name={icon} size={16} />}{children}
+    {icon && <Icon name={icon} size={16} />}{withBi(children)}
   </button>;
 }
 
@@ -84,7 +94,7 @@ export function Avatar({ initials, tone = 'blue' }) {
 }
 
 export function Status({ tone = 'plain', children }) {
-  return <span className={`status status--${tone}`}>{children}</span>;
+  return <span className={`status status--${tone}`}>{withBi(children)}</span>;
 }
 
 export function LanguageSwitch({ lang, onChange, onDark = false }) {

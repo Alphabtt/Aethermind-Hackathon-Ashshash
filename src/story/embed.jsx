@@ -229,8 +229,12 @@ async function apply(msg, setOverlay) {
 export function StoryEmbed({ setOverlay }) {
   useEffect(() => {
     document.documentElement.classList.add('is-story-embed');
+    // Phone story pager: no bottom tab bar, every pixel goes to the screen being explained.
+    if (new URLSearchParams(location.search).has('bare')) document.documentElement.classList.add('is-story-bare');
     function onMessage(event) {
-      if (event.source !== parent || event.data?.source !== STORY_SOURCE) return;
+      // Safari doesn't always report event.source as `parent` inside this frame, so accept
+      // same-origin messages too (the story page and this frame share an origin).
+      if (event.data?.source !== STORY_SOURCE || (event.source !== parent && event.origin !== location.origin)) return;
       if (event.data.type === 'apply') void apply(event.data, setOverlay);
     }
     function onKey(event) {

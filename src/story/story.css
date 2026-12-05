@@ -205,6 +205,8 @@
 /* --- Inside the frame: spotlight on the step's element --- */
 .is-story-embed { scroll-behavior: auto; }
 html.is-story-embed, .is-story-embed body { overflow-x: clip; }
+.is-story-bare .tabbar { display: none; }
+.is-story-bare .app { padding-bottom: 16px; }
 .story-spot { position: fixed; inset: 0; pointer-events: none; z-index: 2147483000; }
 .story-spot { opacity: 0; transition: opacity .3s var(--ease); }
 .story-spot.is-on { opacity: 1; }
@@ -271,3 +273,65 @@ html.is-story-embed, .is-story-embed body { overflow-x: clip; }
 .device iframe { pointer-events: none; }
 .story-spot__badge { pointer-events: none !important; cursor: default !important; }
 
+
+/* ===== Phones: the story as a pager (app screen on top, the step underneath, Back / Next) ===== */
+.mstory {
+  position: fixed; inset: 0; z-index: 1;
+  display: flex; flex-direction: column;
+  background: var(--bg); color: var(--ink);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+.mstory-top { flex: none; padding: 8px 12px 10px; }
+.mstory-top__row { display: flex; align-items: center; gap: 10px; }
+.mstory-top__row .avatar { width: 34px; height: 34px; font-size: 13px; flex: none; }
+.mstory-top__row .ibtn { width: 40px; height: 40px; flex: none; border-radius: 999px; }
+.mstory-back svg { transform: scaleX(-1); }
+.mstory-auto.is-on { background: var(--terra); border-color: var(--terra); color: var(--on-terra); }
+.mstory-top__name { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.25; }
+.mstory-top__name b { font-size: var(--fs-base); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mstory-top__name small { color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Story-style progress: one segment per step, side paths dashed in terracotta */
+.mstory-bars { display: flex; gap: 4px; margin-top: 10px; }
+.mstory-bar { flex: 1; min-width: 0; height: 20px; padding: 8px 0; border: 0; background: none; cursor: pointer; }
+.mstory-bar span { display: block; height: 4px; border-radius: 999px; background: var(--line-2); transition: background-color .25s var(--ease); }
+.mstory-bar.is-done span { background: var(--blue); opacity: .55; }
+.mstory-bar.is-active span { background: var(--blue); }
+.mstory-bar--branch { flex: .6; }
+.mstory-bar--branch span { background: repeating-linear-gradient(90deg, var(--terra) 0 4px, transparent 4px 7px); opacity: .5; }
+.mstory-bar--branch.is-done span, .mstory-bar--branch.is-active span { background: var(--terra); opacity: 1; }
+
+/* The live app, close to real size, as a rounded card */
+.mstory-screen { flex: 1; min-height: 0; display: flex; justify-content: center; padding: 0 12px; }
+.mstory-screen__clip {
+  position: relative; overflow: hidden; border-radius: 18px;
+  border: 1px solid var(--line-2); background: var(--card);
+  box-shadow: 0 10px 30px rgba(26, 24, 21, .14);
+}
+.mstory-screen iframe { display: block; border: 0; transform-origin: top left; pointer-events: none; }
+
+/* The step text */
+.mstory-sheet {
+  flex: none; display: flex; flex-direction: column; height: 40%; height: max(236px, 40%);
+  margin-top: 10px; padding: 16px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--card); border-top: 1px solid var(--line);
+  border-radius: 20px 20px 0 0; box-shadow: 0 -8px 24px rgba(26, 24, 21, .06);
+}
+.mstory-text { flex: 1; min-height: 0; padding-bottom: 20px; overflow-y: auto; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); overscroll-behavior: contain; animation: mstory-in .28s var(--ease) both; }
+.mstory-text h2 { font-size: var(--fs-xl); line-height: 1.35; font-weight: 700; }
+.mstory-text p { margin-top: 6px; font-size: var(--fs-base); line-height: 1.6; }
+.mstory-text .mstory-en { margin-top: 8px; color: var(--muted); font-size: var(--fs-md); line-height: 1.5; }
+.mstory-text .mstory-en b { color: var(--ink); font-weight: 600; }
+.mstory-text .story-next { margin-top: 12px; }
+@keyframes mstory-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.mstory-nav { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; margin-top: 8px; }
+.mstory-nav .btn { justify-content: center; min-height: 48px; padding: 0 14px; gap: 6px; border-radius: 999px; }
+.mstory-nav__label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.mstory-nav .btn:disabled { opacity: .45; }
+.mstory-nav__back:only-child { grid-column: 1 / -1; }
+.mstory-flip { display: inline-flex; transform: scaleX(-1); }
+
+@media (max-width: 400px) { .mstory-theme { display: none; } }
+@media (max-width: 359px) { .mstory-nav__en { display: none; } }
+@media (prefers-reduced-motion: reduce) { .mstory-text { animation: none; } }

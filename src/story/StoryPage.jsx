@@ -154,6 +154,11 @@ export function StoryPage({ storyId, theme, toggleTheme, onExit }) {
   const [ready, setReady] = useState(0); // increments each time the frame (re)loads
   const [auto, setAuto] = useState(false);
   const [scale, setScale] = useState(0.5);
+  const [endOpen, setEndOpen] = useState(false); // phones: the end card replaces the last step
+  const [fit, setFit] = useState({ w: 351, h: 360 }); // phones: the app at real size, in the space left
+  const mStageRef = useRef(null);
+  useEffect(() => { setEndOpen(false); }, [story.id]);
+  const swipe = useRef(null);
 
   const frameRef = useRef(null);
   const stageRef = useRef(null);
@@ -248,10 +253,27 @@ export function StoryPage({ storyId, theme, toggleTheme, onExit }) {
     return () => ro.disconnect();
   }, [fullW, fullH]);
 
+  // Phones: the app runs at real size (no scaling, so it stays sharp and Safari paints it reliably)
+  // in exactly the space left, and scrolls the highlighted part into view on its own.
+  useLayoutEffect(() => {
+    if (!isMobile) return undefined;
+    const el = mStageRef.current;
+    if (!el) return undefined;
+    const measure = () => {
+      const style = getComputedStyle(el);
+      const w = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      setFit({ w: Math.floor(Math.min(w, 480)), h: Math.floor(el.clientHeight) });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [isMobile]);
+
   // Auto-scroll for hands-free viewing or screen recording.
   useEffect(() => {
     if (!auto) return;
-    const stop = (event) => { if (!event.isTrusted) return; setAuto(false); };
+    const stop = (event) => { if (!event.isTrusted || event.target.closest?.('.mstory-auto')) return; setAuto(false); };
     const timer = setInterval(() => {
       const next = activeRef.current + 1;
       goToRef.current(next);
@@ -270,6 +292,12 @@ export function StoryPage({ storyId, theme, toggleTheme, onExit }) {
 
   // Bring a step's card onto the reading line (below the pinned frame on phones).
   function goTo(index) {
+    if (isMobile) {
+      if (index >= story.steps.length) { setEndOpen(true); return; }
+      setEndOpen(false);
+      setActive(Math.max(0, index));
+      return;
+    }
     const el = index >= story.steps.length ? endRef.current : stepRefs.current[index];
     const card = el?.querySelector('.story-card');
     if (!card) return;
@@ -292,6 +320,84 @@ export function StoryPage({ storyId, theme, toggleTheme, onExit }) {
   const progress = label.branch
     ? { bn: `ধাপ ${label.bn.slice(0, -1)}-এর পাশের পথ`, en: `Side path after step ${label.main}` }
     : { bn: `ধাপ ${label.bn}/${bnNum(mainTotal)}`, en: `Step ${label.en} of ${mainTotal}` };
+
+  if (isMobile) {
+    const isOpen = openDetail.has(active);
+    const back = () => goTo(endOpen ? story.steps.length - 1 : active - 1);
+    const next = () => goTo(active + 1);
+    const onTouchStart = (e) => { const t = e.touches[0]; swipe.current = { x: t.clientX, y: t.clientY }; };
+    const onTouchEnd = (e) => {
+      const start = swipe.current; swipe.current = null;
+      if (!start) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - start.x; const dy = t.clientY - start.y;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      if (dx < 0 && !endOpen) next(); else if (dx > 0 && (active > 0 || endOpen)) back();
+    };
+    return <div className="mstory" data-device="phone">
+      <header className="mstory-top">
+        <div className="mstory-top__row">
+          <IconButton icon="arrow" label="All stories" className="mstory-back" onClick={onExit} />
+          <Avatar initials={story.initials} tone={story.tone} />
+          <span className="mstory-top__name">
+            <b>{who.en} story</b>
+            <small>{endOpen ? 'The end' : <><span lang="bn">{progress.bn}</span> · {progress.en}</>}</small>
+          </span>
+          <IconButton icon={auto ? 'close' : 'bolt'} label={auto ? 'Stop auto-play' : 'Auto-play'} className={`mstory-auto ${auto ? 'is-on' : ''}`} onClick={() => setAuto((v) => !v)} />
+          <IconButton icon={theme === 'dark' ? 'sun' : 'moon'} label="Switch theme" className="mstory-theme" onClick={(event) => toggleTheme(event.currentTarget)} />
+        </div>
+        <nav className="mstory-bars" aria-label="Story steps">
+          {story.steps.map((st, i) => (
+            <button key={i} type="button" aria-label={`${labels[i].en}. ${st.title.en}`} aria-current={i === active && !endOpen ? 'step' : undefined}
+              className={`mstory-bar ${labels[i].branch ? 'mstory-bar--branch' : ''} ${i < active || endOpen ? 'is-done' : ''} ${i === active && !endOpen ? 'is-active' : ''}`}
+              onClick={() => goTo(i)}><span /></button>
+          ))}
+        </nav>
+      </header>
+
+      <div className="mstory-screen" ref={mStageRef} aria-label="Live app preview">
+        <div className="mstory-screen__clip" style={{ width: fit.w, height: fit.h }}>
+          <iframe key="frame" ref={frameRef} title="Ashshash live app preview" src={`${location.pathname}?embed=1&bare=1#/`}
+            style={{ width: fit.w, height: fit.h }} />
+        </div>
+      </div>
+
+      <section className="mstory-sheet" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-live="polite">
+        <div className="mstory-text" key={endOpen ? 'end' : active}>
+          {endOpen ? <>
+            <h2 lang="bn">{who.bn} গল্প এখানেই শেষ</h2>
+            <p className="mstory-en"><b>That’s {who.en} story.</b> See how the same installment looks to everyone else.</p>
+            <div className="story-next">
+              {otherStories.map((o) => (
+                <a key={o.id} className="story-next__item" href={`#/story/${o.id}`}>
+                  <Avatar initials={o.initials} tone={o.tone} />
+                  <span><b lang="bn">{o.roleLabel.bn}</b><small>{o.roleLabel.en} · {o.name.en.split(' (')[0]}</small></span>
+                  <Icon name="right" size={16} />
+                </a>
+              ))}
+            </div>
+          </> : <>
+            {label.branch && <span className="story-card__aside"><span lang="bn">সবার বেলায় ঘটে না</span> · Not everyone</span>}
+            <h2 lang="bn">{step.title.bn}</h2>
+            <p lang="bn">{step.body.bn}</p>
+            <p className="mstory-en"><b>{step.title.en}.</b> {step.body.en}</p>
+            <button type="button" className="story-card__why" aria-expanded={isOpen} onClick={() => toggleDetail(active)}>
+              {isOpen ? 'লুকান · Hide' : 'কেন দরকার? · Why?'}
+            </button>
+            {isOpen && <p className="story-card__note"><span lang="bn">{step.detail.why.bn}</span> <span>{step.detail.why.en}</span></p>}
+          </>}
+        </div>
+        <div className="mstory-nav">
+          <Button variant="soft-blue" className="mstory-nav__back" disabled={active === 0 && !endOpen} onClick={back}>
+            <span className="mstory-flip"><Icon name="right" size={16} /></span><span className="mstory-nav__label"><span lang="bn">আগে</span><span className="mstory-nav__en"> · Back</span></span>
+          </Button>
+          {!endOpen && <Button variant="blue" className="mstory-nav__next" onClick={next}>
+            <span className="mstory-nav__label"><span lang="bn">{active === story.steps.length - 1 ? 'শেষ' : 'পরের ধাপ'}</span><span className="mstory-nav__en"> · {active === story.steps.length - 1 ? 'Finish' : 'Next'}</span></span><Icon name="right" size={16} />
+          </Button>}
+        </div>
+      </section>
+    </div>;
+  }
 
   return <div className="story" data-device={device}>
     <header className="story-top">

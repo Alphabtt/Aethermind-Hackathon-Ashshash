@@ -10,6 +10,7 @@ An interactive, frontend-only Round 1 mockup of **আশ্বাস (Ashshash)*
 
 ## Contents
 
+- [Run Locally](#run-locally)
 - [Demo Accounts (One Sign-In, Four Roles)](#demo-accounts-one-sign-in-four-roles)
 - [Starting Scenarios & Demo Walkthrough](#starting-scenarios--demo-walkthrough)
   - [End-to-End 5-Step Two-Branch Walkthrough](#end-to-end-5-step-two-branch-walkthrough)
@@ -25,6 +26,28 @@ An interactive, frontend-only Round 1 mockup of **আশ্বাস (Ashshash)*
 - [Tools & Assets Used](#tools--assets-used)
 - [AI Tools Used](#ai-tools-used)
 - [License](#license)
+
+---
+
+## Run Locally
+
+Open PowerShell in this project directory:
+
+```powershell
+npm.cmd ci
+npm.cmd run dev
+```
+
+Open **http://127.0.0.1:5174/** in your browser.
+
+To build and preview the production bundle:
+
+```powershell
+npm.cmd run build
+npm.cmd run preview
+```
+
+Production assets output to `dist/` and preview serves on `http://127.0.0.1:4174/`.
 
 ---
 

@@ -8,6 +8,27 @@ An interactive, frontend-only Round 1 mockup of **আশ্বাস (Ashshash)*
 
 ---
 
+## Contents
+
+- [Run Locally](#run-locally)
+- [Demo Accounts (One Sign-In, Four Roles)](#demo-accounts-one-sign-in-four-roles)
+- [Starting Scenarios & Demo Walkthrough](#starting-scenarios--demo-walkthrough)
+  - [End-to-End 5-Step Two-Branch Walkthrough](#end-to-end-5-step-two-branch-walkthrough)
+  - [Additional Demonstrations](#additional-demonstrations)
+- [Project Features & Problems Solved](#project-features--problems-solved)
+  - [1. Borrower Payments & Receipts](#1-borrower-payments--receipts)
+  - [2. Field Collections & Follow-Up](#2-field-collections--follow-up)
+  - [3. Branch Controls & Risk Review](#3-branch-controls--risk-review)
+  - [4. NGO Administrator Workspace](#4-ngo-administrator-workspace)
+  - [5. Pilot Tools](#5-pilot-tools)
+- [What Is Simulated vs. Finalist Build Plan](#what-is-simulated-vs-finalist-build-plan)
+- [Planned Data Source for the BRAC Dabi Risk Model](#planned-data-source-for-the-brac-dabi-risk-model)
+- [Tools & Assets Used](#tools--assets-used)
+- [AI Tools Used](#ai-tools-used)
+- [License](#license)
+
+---
+
 ## Run Locally
 
 Open PowerShell in this project directory:

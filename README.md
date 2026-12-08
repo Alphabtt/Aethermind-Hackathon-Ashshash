@@ -171,9 +171,10 @@ Full specification and visual breakdown are in [PROJECT_DOCUMENTATION.pdf](./PRO
 
 In that field experiment, BRAC borrowers (Dabi and Progoti) took 12-month loans repaid monthly. The study used BRAC's administrative repayment records together with household surveys.
 
-- **Status:** We do not have this data yet, and no model has been trained. The Round 1 mockup shows a **simulated** flag built from fictional borrowers.
-- **Access:** We have not found a public download. For the finalist build we plan to request access from the study authors and BRAC.
-- **Fallback:** If access is not granted, we will train on another public microfinance repayment dataset, or on the partner NGO's own repayment records after the pilot (with consent and anonymisation).
+- **Dataset:** The authors' replication package is public on Zenodo: [*Replication package for: Repayment Flexibility and Risk Taking*](https://zenodo.org/records/8319584) (DOI [10.5281/zenodo.8319584](https://doi.org/10.5281/zenodo.8319584)), a 4.5 MB ZIP that downloads without an account. The BRAC loan default data is in `Replication package/Data/BRAC_default_data.dta` (Stata format).
+- **Licence & credit:** Zenodo lists the package under **CC BY 4.0**. Any use credits Battaglia, Gulesci & Madestam (2024) as cited above.
+- **Status:** No model has been trained yet. The Round 1 mockup shows a **simulated** flag built from fictional borrowers. Training and validation (PR-AUC, calibration) are planned for the finalist build.
+- **Local fit:** The study's loans are 12-month BRAC contracts repaid monthly. Before any pilot use, we will check the model against the partner NGO's own repayment records (with consent and anonymisation).
 - **Use:** Advisory only, for eligible repeat borrowers. Branch staff make every loan decision.
 
 ---

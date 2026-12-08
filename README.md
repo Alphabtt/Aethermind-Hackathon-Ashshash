@@ -22,7 +22,7 @@ An interactive, frontend-only Round 1 mockup of **আশ্বাস (Ashshash)*
   - [4. NGO Administrator Workspace](#4-ngo-administrator-workspace)
   - [5. Pilot Tools](#5-pilot-tools)
 - [What Is Simulated vs. Finalist Build Plan](#what-is-simulated-vs-finalist-build-plan)
-- [Planned Data Source for the BRAC Dabi Risk Model](#planned-data-source-for-the-brac-dabi-risk-model)
+- [Dataset for the BRAC Dabi AI Risk Model (Planned)](#dataset-for-the-brac-dabi-ai-risk-model-planned)
 - [Tools & Assets Used](#tools--assets-used)
 - [AI Tools Used](#ai-tools-used)
 - [License](#license)
@@ -163,7 +163,7 @@ Full specification and visual breakdown are in [PROJECT_DOCUMENTATION.pdf](./PRO
 - **Simulated in this Round 1 frontend mockup:** Sign-in, browser `localStorage` shared ledger, mobile wallet payments, basic-phone Bangla SMS confirmation codes, offline connectivity toggle, branch manager work-email invitations, fictional borrower workbook import, and the BRAC Dabi AI advisory preview states.
 - **Planned for the Finalist Build:** Production backend API & relational ledger, payment gateway & SMS delivery integration, real authentication & role enforcement, and training/evaluating the BRAC Dabi loan-cycle default risk model for eligible repeat borrowers (supporting human review; weekly reminders, visit priorities, and contact windows remain rule- and preference-driven).
 
-## Planned Data Source for the BRAC Dabi Risk Model
+## Dataset for the BRAC Dabi AI Risk Model (Planned)
 
 "BRAC Dabi" is BRAC's group microloan programme for women in Bangladesh. The planned risk model is based on the BRAC loan data used in this study:
 

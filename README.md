@@ -142,6 +142,19 @@ Full specification and visual breakdown are in [PROJECT_DOCUMENTATION.pdf](./PRO
 - **Simulated in this Round 1 frontend mockup:** Sign-in, browser `localStorage` shared ledger, mobile wallet payments, basic-phone Bangla SMS confirmation codes, offline connectivity toggle, branch manager work-email invitations, fictional borrower workbook import, and the BRAC Dabi AI advisory preview states.
 - **Planned for the Finalist Build:** Production backend API & relational ledger, payment gateway & SMS delivery integration, real authentication & role enforcement, and training/evaluating the BRAC Dabi loan-cycle default risk model for eligible repeat borrowers (supporting human review; weekly reminders, visit priorities, and contact windows remain rule- and preference-driven).
 
+## Planned Data Source for the BRAC Dabi Risk Model
+
+"BRAC Dabi" is BRAC's group microloan programme for women in Bangladesh. The planned risk model is based on the BRAC loan data used in this study:
+
+> Battaglia, M., Gulesci, S. & Madestam, A. (2024). *Repayment Flexibility and Risk Taking: Experimental Evidence from Credit Contracts.* The Review of Economic Studies, 91(5), 2635–2675. Study summary: [J-PAL evaluation page](https://povertyactionlab.org/evaluation/repayment-flexibility-and-risk-taking-experimental-evidence-credit-contracts-bangladesh) · Working paper: [CEPR DP13329](https://repec.cepr.org/repec/cpr/ceprdp/DP13329.pdf)
+
+In that field experiment, BRAC borrowers (Dabi and Progoti) took 12-month loans repaid monthly. The study used BRAC's administrative repayment records together with household surveys.
+
+- **Status:** We do not have this data yet, and no model has been trained. The Round 1 mockup shows a **simulated** flag built from fictional borrowers.
+- **Access:** We have not found a public download. For the finalist build we plan to request access from the study authors and BRAC.
+- **Fallback:** If access is not granted, we will train on another public microfinance repayment dataset, or on the partner NGO's own repayment records after the pilot (with consent and anonymisation).
+- **Use:** Advisory only, for eligible repeat borrowers. Branch staff make every loan decision.
+
 ---
 
 ## Tools & Assets Used

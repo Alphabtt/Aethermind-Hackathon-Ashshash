@@ -6,10 +6,15 @@ An interactive, frontend-only Round 1 mockup of **আশ্বাস (Ashshash)*
 
 **Live mockup:** https://aethermind-hackathon-ashshash.vercel.app
 
+**Pitch video:** [YouTube](https://youtu.be/ZqFxM4jRYGo) · [MP4 in this repo](pitch/ashshash-pitch-video.mp4) · **Pitch deck:** [PDF](pitch/ashshash-pitch-deck.pdf)
+
+> **Project status:** Submitted to Aethermind 2026 Round 1 (Track 2.4). The team was not selected for the finals, so this repository is now a finished Round 1 archive.
+
 ---
 
 ## Contents
 
+- [Pitch Materials](#pitch-materials)
 - [Run Locally](#run-locally)
 - [Demo Accounts (One Sign-In, Four Roles)](#demo-accounts-one-sign-in-four-roles)
 - [Starting Scenarios & Demo Walkthrough](#starting-scenarios--demo-walkthrough)
@@ -26,6 +31,18 @@ An interactive, frontend-only Round 1 mockup of **আশ্বাস (Ashshash)*
 - [Tools & Assets Used](#tools--assets-used)
 - [AI Tools Used](#ai-tools-used)
 - [License](#license)
+
+---
+
+## Pitch Materials
+
+All Round 1 pitch files are in the [`pitch/`](pitch/) folder:
+
+| File | What it is |
+|---|---|
+| [`ashshash-pitch-video.mp4`](pitch/ashshash-pitch-video.mp4) | English pitch video (3:14, 1080p). Also on [YouTube](https://youtu.be/ZqFxM4jRYGo). |
+| [`ashshash-pitch-deck.pdf`](pitch/ashshash-pitch-deck.pdf) | 7-page pitch deck |
+| [`ashshash-youtube-thumbnail.jpg`](pitch/ashshash-youtube-thumbnail.jpg) | YouTube thumbnail |
 
 ---
 
